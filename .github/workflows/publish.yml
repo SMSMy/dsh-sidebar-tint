@@ -1,0 +1,56 @@
+name: Publish
+
+# Publishes to npm through trusted publishing (OIDC): no token, no OTP, and the
+# release carries a provenance attestation linking the tarball to this commit.
+#
+# One-time setup on npmjs.com (package → Settings → Trusted Publisher):
+#   publisher : GitHub Actions
+#   repository: SMSMy/dsh-sidebar-tint
+#   workflow   : publish.yml
+# Do this after the first manual publish — npm has no "pending" publisher for a
+# package that does not exist yet.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  id-token: write # required for OIDC
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          # no `cache:` on purpose: never cache in release builds
+
+      - name: Use the latest npm (trusted publishing needs a recent CLI)
+        run: npm install -g npm@latest
+
+      - name: Build the browser-side files from src/
+        run: npm run build
+
+      - name: Gate - the committed build output must match src/
+        run: git diff --exit-code lib/
+
+      - name: Is this version already on npm?
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "dsh-sidebar-tint@$VERSION" version >/dev/null 2>&1; then
+            echo "dsh-sidebar-tint@$VERSION is already published - skipping the publish step" >> "$GITHUB_STEP_SUMMARY"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish with provenance
+        if: steps.check.outputs.published == 'false'
+        run: npm publish --access public --provenance

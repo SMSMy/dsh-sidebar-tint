@@ -1,0 +1,94 @@
+{
+  "name": "dsh-sidebar-tint",
+  "version": "1.6.0",
+  "description": "تمييز مساحات العمل (المجلدات) عن المحادثات في الشريط الجانبي لـ DeepSeek Harness: صفّ المجلد قرصٌ فاتح بعنوان ثقيل وأيقونة ملوّنة وشارة دائرية بعدد الجلسات (وتأخذ الشارة لون أعلى حالةٍ بين الجلسات الظاهرة تحته)، والمحادثة أهدأ وأصغر تحته. وحالة كل جلسة حافةٌ يسرى واحدة: زرقاء 2px تعمل مع شفرة ضوء تعبر الصفّ، وبرتقالية 3px تتنفّس عند انتظارك، وخضراء 3px ثابتة عند الانتهاء غير المقروء — ودليل تعشيش رقيق يربط الجلسات بمجلدها. Sidebar tint for DeepSeek Harness: distinct workspace rows (tinted pill, bold title, colored folder icon, circular per-folder session badge that takes the loudest state underneath), quieter session rows, and one left edge per session state — blue running with a light sheen, breathing amber while it waits for you, static green when finished unread — plus a hairline nesting guide.",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1"
+    }
+  },
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "Sidebar Tint · تمييز المجلدات عن المحادثات",
+    "summary": "يفصل بصريًّا بين مساحات العمل (المجلدات) والمحادثات: قرص المجلد ووزنه وأيقونته، وشارة عدّ دائرية تأخذ لون أعلى حالة بين جلسته الظاهرة، وحافة يسرى واحدة لكل حالة (زرقاء تعمل مع شفرة ضوء، برتقالية تتنفّس عند الانتظار، خضراء ثابتة عند الانتهاء)، ودليل تعشيش 1px. كل شيء CSS/JS بلا اعتماديات ولا شبكة، والصفّ 32px بلا تغيير، والقيمة تُقرأ من القرص عند كل تحميل.",
+    "categories": [
+      "Web UI",
+      "المظهر"
+    ],
+    "surfaces": [
+      "host"
+    ],
+    "capabilities": {
+      "provides": []
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1",
+      "node": ">=20"
+    },
+    "permissions": {
+      "network": []
+    }
+  },
+  "files": [
+    "lib/index.mjs",
+    "lib/index.d.ts",
+    "lib/sheet.css",
+    "lib/count.js",
+    "lib/status.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "README.ar.md",
+    "PUBLISHING.md",
+    "LICENSE",
+    "assets/state-board-en.png",
+    "assets/state-board-ar.png"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "sidebar",
+    "theme",
+    "ui",
+    "session-list"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SMSMy/dsh-sidebar-tint.git"
+  },
+  "homepage": "https://github.com/SMSMy/dsh-sidebar-tint#readme",
+  "bugs": {
+    "url": "https://github.com/SMSMy/dsh-sidebar-tint/issues"
+  }
+}
