@@ -50,7 +50,7 @@
   if (window.__DST_STATUS__) return
   window.__DST_STATUS__ = true
 
-  const VERSION = '1.8.0'
+  const VERSION = '1.8.1'
   const POLL_MS = 1200
   const DEBOUNCE_MS = 160
   const STALE_MS = 24 * 60 * 60 * 1000

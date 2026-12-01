@@ -676,47 +676,7 @@
   font-size: 9.5px;
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   بطاقة «تراجع» بعد التثبيت — النقر على الدبّوس قد يقع بالخطأ أثناء
-   فتح المجلد، فتظهر فرصة إلغاء فورية بدل البحث عن الشريحة.
-   ══════════════════════════════════════════════════════════════════ */
-.dsh-st-toast {
-  position: fixed;
-  left: 14px;
-  bottom: 18px;
-  z-index: 9998;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 320px;
-  padding: 8px 10px;
-  box-sizing: border-box;
-  border: 1px solid var(--dsh-st-panel-border);
-  border-radius: 9px;
-  background: var(--dsh-st-panel-bg);
-  color: var(--dsh-st-panel-fg);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .5);
-  font-family: inherit;
-  font-size: 11.5px;
-  line-height: 1.4;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.dsh-st-toast[hidden] { display: none; }
-.dsh-st-toast-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dsh-st-toast-undo {
-  flex: 0 0 auto;
-  padding: 3px 8px;
-  border: 1px solid var(--dsh-st-accent);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--dsh-st-accent) 18%, transparent);
-  color: var(--dsh-st-accent);
-  font-family: inherit;
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.dsh-st-toast-undo:hover { background: color-mix(in srgb, var(--dsh-st-accent) 32%, transparent); }
+
 
 /* ══════════════════════════════════════════════════════════════════
    شريط المثبّتة (تثبيت سريع) — يُحقن قبل شجرة الجلسات
@@ -815,7 +775,16 @@
 }
 .dsh-st-chip-close:hover { background: rgba(255, 255, 255, .14); color: #fff; }
 
-/* زرّ التثبيت عند التحويم (مجلد/جلسة) */
+/* صفّ المجلد: نُحجز مساحة أزرار التطبيق دائمًا (مخفية حتى التحويم) كي لا يقفز
+   العنوان إلى المنتصف عند مرور المؤشر، وتظهر الأزرار في مكانها المحجوز. */
+[class*="_projectRow"] [class*="_rowActions"] {
+  display: flex !important;
+  visibility: hidden;
+}
+[class*="_projectRow"]:hover [class*="_rowActions"],
+[class*="_projectRow"]:focus-within [class*="_rowActions"] { visibility: visible; }
+
+/* زرّ التثبيت: المجلد ظاهر دائمًا في الطرف الأيمن بعد الشارة، والجلسة عند التحويم. */
 .dsh-st-pin {
   display: inline-flex;
   align-items: center;
@@ -833,11 +802,17 @@
   /* تأخير الظهور 160ms عند التحويم فقط، والاختفاء فوري: نقرة سريعة على طرف الصفّ تفتح المجلد ولا تصطدم بالدبّوس. */
   transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease, visibility 0s linear;
 }
-[class*="_projectRow"]:hover .dsh-st-pin,
 [class*="_sessionRow"]:hover .dsh-st-pin {
   opacity: 1;
   visibility: visible;
   transition-delay: 160ms, 0s, 0s, 160ms;
+}
+[class*="_projectRow"] > .dsh-st-pin {
+  flex: 0 0 auto;
+  margin-inline-start: 2px;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 .dsh-st-pin:focus-visible,
 .dsh-st-pin[data-pinned="1"] { opacity: 1; visibility: visible; transition-delay: 0s; }

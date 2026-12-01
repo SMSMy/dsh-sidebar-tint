@@ -1,6 +1,6 @@
 # dsh-sidebar-status
 
-**Version 1.8.0** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm: `dsh-sidebar-status`.
+**Version 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm: `dsh-sidebar-status`.
 Formerly `dsh-sidebar-tint` (≤ 1.6.0) — see [Upgrading](#upgrading-from-dsh-sidebar-tint).
 
 A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as tinted pills, sessions sit quieter underneath, every session carries **one left edge** for its state, and the top of the sidebar gains a pin strip plus a labelled toolbar. Four ready-made themes, a 0–100% tint slider, a separate 0–200% motion-glow slider, an **Arabic/English/Chinese UI**, and JSON settings export/import — all CSS/JS, no dependencies, no network.
@@ -51,7 +51,7 @@ Restart the app (or reload the page in the web UI). The sheet and both scripts a
 
 ## Quick pin
 
-A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin; a pin also shows a 6-second **Undo** toast, because the pin button can be hit by accident while opening a folder. This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree. In session rows the button shifts left automatically when another plugin already adds a star (`:has()`), and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
+A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin. In folder rows the pin sits at the **far right edge, after the count badge, and is always visible** (it does not appear/disappear on hover); the app's own actions (⋯ / +) keep their reserved space, so the title never jumps to the middle on hover. Session pins appear on hover at the edge. This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree. In session rows the button shifts left automatically when another plugin already adds a star (`:has()`), and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
 
 ## Session state
 

@@ -38,7 +38,7 @@
   if (window.__DST_COUNT__) return
   window.__DST_COUNT__ = true
 
-  const VERSION = '1.8.0'
+  const VERSION = '1.8.1'
   const BADGE = 'dsh-st-count'
   const PIN_CLS = 'dsh-st-pin'
   const DELAY_MS = 150
@@ -95,8 +95,6 @@
       aggWaitTip: 'ينتظر تفاعلك: {n} من {m} جلسة',
       aggLiveTip: 'يعمل الآن: {n} من {m} جلسة',
       badgeProgress: ' · تقدّم المهمة {p}%',
-      pinnedToast: 'ثُبّت «{name}» في الأعلى',
-      undo: 'تراجع',
       reload: 'إعادة تحميل الواجهة',
       workspace: 'مساحة عمل', session: 'جلسة',
       chipUnpin: 'إلغاء تثبيت',
@@ -132,8 +130,6 @@
       aggWaitTip: 'Waiting for you: {n} of {m} sessions',
       aggLiveTip: 'Running: {n} of {m} sessions',
       badgeProgress: ' · task progress {p}%',
-      pinnedToast: 'Pinned “{name}” to the top',
-      undo: 'Undo',
       reload: 'Reload UI',
       workspace: 'Workspace', session: 'Session',
       chipUnpin: 'Unpin',
@@ -169,8 +165,6 @@
       aggWaitTip: '等待你处理：{n}/{m} 个会话',
       aggLiveTip: '正在运行：{n}/{m} 个会话',
       badgeProgress: ' · 任务进度 {p}%',
-      pinnedToast: '已置顶「{name}」',
-      undo: '撤销',
       reload: '重新加载界面',
       workspace: '工作区', session: '会话',
       chipUnpin: '取消置顶',
@@ -533,7 +527,12 @@
     if (row.getAttribute('data-dsh-wait') !== String(wait)) row.setAttribute('data-dsh-wait', String(wait))
     const tip = t('badgeToggle') + (progress >= 0 ? t('badgeProgress').replace('{p}', String(progress)) : '')
     if (badge.title !== tip) badge.title = tip
-    if (badge.parentElement !== row || row.lastElementChild !== badge) row.appendChild(badge)
+    const pinEl = row.querySelector('.' + PIN_CLS)
+    if (pinEl) {
+      if (badge.nextSibling !== pinEl) row.insertBefore(badge, pinEl)
+    } else if (badge.parentElement !== row || row.lastElementChild !== badge) {
+      row.appendChild(badge)
+    }
     dropStray(row, badge)
   }
 
@@ -571,45 +570,12 @@
     if (at === -1) {
       settings.pins.unshift({ kind, id, name: name || '', at: Date.now() })
       if (settings.pins.length > 40) settings.pins.length = 40
-      showPinToast(kind, id, name)
     } else {
       settings.pins.splice(at, 1)
-      hidePinToast()
     }
     saveSettings()
     renderPins(true)
     updatePinButtons()
-  }
-
-  let pinToast = null
-  let pinToastTimer = null
-
-  function hidePinToast() {
-    clearTimeout(pinToastTimer)
-    pinToastTimer = null
-    if (pinToast) pinToast.hidden = true
-  }
-
-  /** تراجع فوري: بطاقة صغيرة بعد التثبيت لأن النقر قد يقع بالخطأ أثناء فتح المجلد. */
-  function showPinToast(kind, id, name) {
-    if (!pinToast || !pinToast.isConnected) {
-      pinToast = document.createElement('div')
-      pinToast.className = 'dsh-st-toast'
-      pinToast.hidden = true
-      document.body.appendChild(pinToast)
-    }
-    pinToast.setAttribute('dir', uiLang === 'ar' ? 'rtl' : 'ltr')
-    pinToast.innerHTML = '<span class="dsh-st-toast-text"></span>' +
-      '<button type="button" class="dsh-st-toast-undo" data-toast-undo="1"></button>'
-    const label = name || t(kind === 'workspace' ? 'workspace' : 'session')
-    pinToast.querySelector('.dsh-st-toast-text').textContent = t('pinnedToast').replace('{name}', label)
-    const btn = pinToast.querySelector('.dsh-st-toast-undo')
-    btn.textContent = t('undo')
-    btn.setAttribute('data-toast-kind', kind)
-    btn.setAttribute('data-toast-id', id)
-    pinToast.hidden = false
-    clearTimeout(pinToastTimer)
-    pinToastTimer = setTimeout(hidePinToast, 6000)
   }
 
   function titleOfRow(row) {
@@ -630,9 +596,8 @@
       btn.title = t('pin')
       btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.5l5 5-2 1-2.5 2.5L8 14 2 8l4-4 2.5-2.5z"/><path d="M2.5 13.5l3-3"/></svg>'
       if (kind === 'workspace') {
-        const actions = row.querySelector('[class*="_rowActions"]')
-        if (actions) actions.insertBefore(btn, actions.firstChild)
-        else row.appendChild(btn)
+        /* المجلد: الطرف الأيمن بعد الشارة — ثابت لا يتحرك مع التحويم. */
+        if (row.lastElementChild !== btn) row.appendChild(btn)
       } else {
         row.appendChild(btn)
       }
@@ -1070,15 +1035,6 @@
     const target = event.target
     const el = target && target.nodeType === 1 ? target : target && target.parentElement
     if (!el || typeof el.closest !== 'function') return
-
-    const toastUndo = el.closest('[data-toast-undo]')
-    if (toastUndo) {
-      event.preventDefault()
-      event.stopPropagation()
-      togglePin(toastUndo.getAttribute('data-toast-kind'), toastUndo.getAttribute('data-toast-id'))
-      hidePinToast()
-      return
-    }
 
     const pinClose = el.closest('[data-pin-close]')
     if (pinClose) {
