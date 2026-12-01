@@ -51,7 +51,7 @@ Restart the app (or reload the page in the web UI). The sheet and both scripts a
 
 ## Quick pin
 
-A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin. This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree. In session rows the button shifts left automatically when another plugin already adds a star (`:has()`), and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
+A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin; a pin also shows a 6-second **Undo** toast, because the pin button can be hit by accident while opening a folder. This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree. In session rows the button shifts left automatically when another plugin already adds a star (`:has()`), and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
 
 ## Session state
 
@@ -59,7 +59,7 @@ Reads the app's `[data-state]` first, then React fiber (`running` / `completed` 
 
 ![State legend](assets/states.png)
 
-**Orange is not a project type.** A folder's icon and badge turn amber when one of its sessions is **waiting for you**, blue when one is running, and stay **neutral slate** otherwise — an idle folder and a running folder are not the same colour. The row background never changes. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
+**Orange is not a project type.** A folder's icon and badge turn amber when one of its sessions is **waiting for you**, blue when one is running, and stay **neutral slate** otherwise — an idle folder and a running folder are not the same colour. The row background never changes.\n\n**The blue ring around the count badge** is not selection or activity: it is **task progress** (`goal`) — `roundsStarted/maxGoalRounds`, or 100% when `phase=complete`; the tooltip spells it out ("task progress 100%"). No goal, no ring. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
 ## Performance
 
 One debounced (150ms) `MutationObserver` per layer, filtered to ignore our own mutations; a light poll (1.5s counts / 1.2s states) that pauses while the document is hidden; `byId` read once per tick; writes happen only on actual change. No layout shift: session rows stay 32px, edges/guides are inset shadows and pseudo-elements.
