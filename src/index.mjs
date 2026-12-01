@@ -1,6 +1,5 @@
 /**
- * dsh-sidebar-status — طبقة حالة الشريط الجانبي لـ DeepSeek Harness.
- * (الاسم السابق: dsh-sidebar-tint — توافقية 1.7.0.)
+ * dsh-sidebar-tint — طبقة حالة الشريط الجانبي لـ DeepSeek Harness.
  *
  * القناة: `webserver/index-inject` (نصف الديسكتوب). عند كل طلب HTML:
  *   1. تُقرأ الورقة **وسكربتا العدّ والحالة** من القرص (lib/sheet.css
@@ -15,11 +14,8 @@
  *   4. ثم ندفع سكربت العدّ (الشارات + الأدوات + المثبّتة) بعلامته الخاصة.
  *   5. ثم سكربت حالة الجلسات (الحواف + الأخضر) بعلامته الخاصة.
  *
- * ⚠ التوافقية: علامة الورقة صارت `dsh-sidebar-status`، لكن lib/sheet.css
- * يحمل أيضًا الاسم القديم `dsh-sidebar-tint` في تعليق توافق. سبب ذلك عملي:
- * fiber محمّل من نسخة سابقة (كما في الجلسة التي كُتب فيها 1.7.0) يفحص
- * العلامة القديمة نصّيًّا، فلو حُذفت لسقط ذلك fiber إلى النسخة المضمّنة
- * القديمة وتوقّف التحديث الحيّ للورقة. لا تحذف سطر التوافق قبل إعادة تشغيل.
+ * ⚠ الاسم على npm: `dsh-sidebar-tint` (مملوك لنا منذ 1.6.0). لا تُعِد
+ * الاسم إلى `dsh-sidebar-status`: تلك حزمة لصاحب آخر على npm.
  *
  * الأصناف المستهدفة مُجزَّأة (hashed) في البناء، فتُطابَق باحتواء النصّ
  * (`[class*="_projectRow"]`) لا بالاسم الحرفي.
@@ -33,7 +29,9 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** علامة الورقة: تبقى في أول الورقة (حارس الدفع). */
-export const STYLE_MARK = 'dsh-sidebar-status'
+export const STYLE_MARK = 'dsh-sidebar-tint'
+/** علامة الاسم المؤقت 1.7–1.8.1: تُزال من الجدول إن وُجدت من fiber قديم. */
+const LEGACY_STYLE_MARK = 'dsh-sidebar-status'
 /** علامة سكربت العدّ: موجودة نصّيًّا داخل السكربت نفسه. */
 export const COUNT_MARK = 'dsh-st-count'
 /** علامة سكربت الحالة: موجودة نصّيًّا داخل السكربت نفسه. */
@@ -78,7 +76,7 @@ function spliceMarked(table, kind, mark) {
 }
 
 export default {
-  name: 'dsh-sidebar-status',
+  name: 'dsh-sidebar-tint',
 
   apply(root) {
     root.on('webserver/index-inject', (table) => {
@@ -86,6 +84,7 @@ export default {
         if (!Array.isArray(table)) return
         const css = liveText(SHEET_PATH, STYLE_MARK, FALLBACK_CSS)
         spliceMarked(table, 'style', STYLE_MARK)
+        spliceMarked(table, 'style', LEGACY_STYLE_MARK)
         table.push({ kind: 'style', text: css })
         const script = liveText(COUNT_PATH, COUNT_MARK, COUNT_SCRIPT)
         if (script) {

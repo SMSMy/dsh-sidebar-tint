@@ -1,5 +1,5 @@
 {
-  "name": "dsh-sidebar-status",
+  "name": "dsh-sidebar-tint",
   "version": "1.8.1",
   "description": "لوحة تحكّم مصغّرة في الشريط الجانبي لـ DeepSeek Harness بواجهة عربية/إنجليزية/صينية: تمييز المجلد عن المحادثة، حافة يسرى واحدة لكل حالة جلسة، شارة تعرض المنتظِرين وحلقة تقدّم، أربع سمات مع قوّتي تلوين وحركة، إخفاء المجلدات الفارغة، وتثبيت سريع — CSS/JS بلا اعتماديات ولا شبكة. Sidebar status for DeepSeek Harness with an Arabic/English/Chinese UI: workspace rows, one left edge per session state, a badge with waiting count and progress ring, four themes with tint and motion sliders, hide-empty folders and quick pins — dependency-free, no network.",
   "type": "module",
@@ -54,7 +54,6 @@
     "README.ar.md",
     "PUBLISHING.md",
     "LICENSE",
-    "scripts/migrate-install.mjs",
     "assets/hero.png",
     "assets/themes.png",
     "assets/languages.png",

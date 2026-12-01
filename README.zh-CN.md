@@ -1,11 +1,11 @@
-# dsh-sidebar-status
+# dsh-sidebar-tint
 
-**版本 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm：`dsh-sidebar-status`。
-原名 `dsh-sidebar-tint`（≤ 1.6.0），见[升级说明](#从-dsh-sidebar-tint-升级)。
+**版本 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm：`dsh-sidebar-tint`。
+显示名称：**Sidebar Status（侧栏状态）**。
 
 为 **DeepSeek Harness** 的侧栏提供一个轻量控制面板：工作区行显示为带底色的胶囊，会话行更安静，每个会话用**同一条左侧边缘**表达状态；顶部新增「置顶」条和一行带文字标签的工具。内置四套主题、0–100% 着色强度滑杆、独立的 0–200% 动画光效滑杆、**阿拉伯语/英语/中文界面**，以及 JSON 设置的导出/导入。纯 CSS/JS，无依赖、无网络、无权限。
 
-![dsh-sidebar-status](assets/hero.png)
+![dsh-sidebar-tint](assets/hero.png)
 
 ![四套主题](assets/themes.png)
 ![三种语言](assets/languages.png)
@@ -17,7 +17,7 @@
 ## 安装
 
 ```bash
-dsh plugin --profile desktop add dsh-sidebar-status
+dsh plugin --profile desktop add dsh-sidebar-tint
 ```
 
 重启应用（或在网页界面刷新页面）。样式表与两个脚本在**每次 HTML 请求**时从 `lib/` 重新读取，因此之后修改只需刷新页面。
@@ -38,9 +38,13 @@ dsh plugin --profile desktop add dsh-sidebar-status
 
 ## 主题与强度
 
-`classic`（默认半透明白玻璃）· `darker`（近黑描边胶囊）· `light`（深色侧栏上的浅色胶囊 + 深色标题）· `muted`（低饱和石板灰）。**着色滑杆**通过 `--dsh-st-i` 同时缩放背景/边缘透明度**和边缘宽度**。**动画光效滑杆**（0–200%，`--dsh-st-wave`）独立控制运行中的光带和等待呼吸光晕，不影响静态边缘；默认 100% 是安静效果，200% 为双倍亮度，因此当前效果不是上限。0% 着色时不留边缘；字体样式保留。设置保存在 `localStorage` 的 `dsh-sidebar-status.settings.v1`。
+`classic`（默认半透明白玻璃）· `darker`（近黑描边胶囊）· `light`（深色侧栏上的浅色胶囊 + 深色标题）· `muted`（低饱和石板灰）。**着色滑杆**通过 `--dsh-st-i` 同时缩放背景/边缘透明度**和边缘宽度**。**动画光效滑杆**（0–200%，`--dsh-st-wave`）独立控制运行中的光带和等待呼吸光晕，不影响静态边缘；默认 100% 是安静效果，200% 为双倍亮度，因此当前效果不是上限。0% 着色时不留边缘；字体样式保留。设置保存在 `localStorage` 的 `dsh-sidebar-tint.settings.v1`。
 
-## 语言\n\n`auto` 跟随 DSH 根据语言偏好写入的 `html[lang]`（回退到浏览器语言，再回退到渲染后的界面文字）。可在面板中固定阿拉伯语、English 或 简体中文；DSH 切换语言后无需刷新即可跟随。面板方向随语言切换。**浅色**主题下，文件夹聚合徽章使用各主题的 `--dsh-st-agg-*` 颜色，白色胶囊上的文字保持可读（`rgb(29,78,216)` 于 `rgba(37,99,235,.14)` 上）。\n\n## 徽章：总数、等待数、进度
+## 语言
+
+`auto` 跟随 DSH 根据语言偏好写入的 `html[lang]`（回退到浏览器语言，再回退到渲染后的界面文字）。可在面板中固定阿拉伯语、English 或 简体中文；DSH 切换语言后无需刷新即可跟随。面板方向随语言切换。**浅色**主题下，文件夹聚合徽章使用各主题的 `--dsh-st-agg-*` 颜色，白色胶囊上的文字保持可读（`rgb(29,78,216)` 于 `rgba(37,99,235,.14)` 上）。
+
+## 徽章：总数、等待数、进度
 
 - **总数**取自 `group.sessionCount`（应用自己的数字，已排除归档）。
 - **等待数**（徽章内的小琥珀数字）来自该工作区**全部**会话：`list.byId` + `workspaces[].sessionIds`，依据 `userQuestions.active` 或 `data-state="warning"`；因此**折叠文件夹也会被正确统计**（1.6.0 的限制已解决）。
@@ -57,7 +61,9 @@ dsh plugin --profile desktop add dsh-sidebar-status
 
 ![状态图例](assets/states.png)
 
-**橙色不是项目类型。** 当文件夹中有会话**等待你处理**时，文件夹图标与徽章变为琥珀色；有会话正在运行时变为蓝色；否则保持**中性石板灰**——空闲文件夹与运行中文件夹的颜色不同。**整行背景不会变色。**\n\n**徽章外的蓝色圆环**不是选中或运行状态，而是**任务进度**（`goal`）：按 `roundsStarted/maxGoalRounds` 绘制，`phase=complete` 为 100%；悬停提示会写明（"任务进度 100%"）。目标完成（100%）后圆环消失，悬停提示仍会显示进度。没有 goal 就没有圆环。 悬停文件夹行会显示同样的提示（"等待你处理：n/m 个会话"）。
+**橙色不是项目类型。** 当文件夹中有会话**等待你处理**时，文件夹图标与徽章变为琥珀色；有会话正在运行时变为蓝色；否则保持**中性石板灰**——空闲文件夹与运行中文件夹的颜色不同。**整行背景不会变色。**
+
+**徽章外的蓝色圆环**不是选中或运行状态，而是**任务进度**（`goal`）：按 `roundsStarted/maxGoalRounds` 绘制，`phase=complete` 为 100%；悬停提示会写明（"任务进度 100%"）。目标完成（100%）后圆环消失，悬停提示仍会显示进度。没有 goal 就没有圆环。 悬停文件夹行会显示同样的提示（"等待你处理：n/m 个会话"）。
 ## 性能
 
 两层各一个 150ms 防抖的 `MutationObserver`，并过滤自身变更；轻量轮询（计数 1.5s / 状态 1.2s）在页面隐藏时暂停；每轮只读一次 `byId`；仅在值真正变化时写入。会话行保持 32px：边缘与引导线都是内阴影和伪元素，不改变布局。
@@ -72,23 +78,15 @@ dsh plugin --profile desktop add dsh-sidebar-status
 
 调试钩子：`window.__DST_UI__`（`version` / `settings()` / `setSettings()` / `exportSettings()` / `importSettings()` / `refresh()`）与 `window.__DST_STATUS__.get(sessionId)`。
 
-## 从 dsh-sidebar-tint 升级
+## 从 1.6.0 升级
 
-1.7.0 改了包名，配置档必须同步，否则启动时 bundle 行无法解析：
-
-```bash
-dsh plugin --profile desktop remove dsh-sidebar-tint
-dsh plugin --profile desktop add dsh-sidebar-status
-```
-
-或运行随包脚本（创建 junction、修改 `package.json` 与 `cordis.patch.yml`，并自动备份）：
+1.8.1 沿用同一个包名（`dsh-sidebar-tint`），因此没有改名步骤——直接安装/更新即可：
 
 ```bash
-node scripts/migrate-install.mjs --profile desktop --dry-run
-node scripts/migrate-install.mjs --profile desktop
+dsh plugin --profile desktop add dsh-sidebar-tint
 ```
 
-保存的设置键为 `dsh-sidebar-status.settings.v1`，不会从旧键迁移。`lib/sheet.css` 顶部保留旧名作为兼容注释，供重启前仍加载的旧 fiber 使用。
+1.7/1.8 测试版写入 `dsh-sidebar-status.settings.v1` 的设置会被读取一次，然后保存到 `dsh-sidebar-tint.settings.v1`；旧键仅作迁移回退。
 
 ## 构建
 

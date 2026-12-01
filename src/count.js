@@ -1,5 +1,5 @@
 /**
- * dsh-sidebar-status — طبقة الشريط الجانبي: عدّ الجلسات، شارات الحالة،
+ * dsh-sidebar-tint — طبقة الشريط الجانبي: عدّ الجلسات، شارات الحالة،
  * أدوات التحكّم (السمات · شدّة التلوين · إخفاء الفارغ · التثبيت السريع).
  *
  * dsh-st-count — علامة الحارس (تُفحص نصّيًّا عند الدفع، فلا تُحذف)
@@ -51,7 +51,9 @@
   const FIBER_PREFIX = '__reactFiber$'
   const FIBER_MAX_DEPTH = 16
   const STALE_MS = 24 * 60 * 60 * 1000
-  const SETTINGS_KEY = 'dsh-sidebar-status.settings.v1'
+  const SETTINGS_KEY = 'dsh-sidebar-tint.settings.v1'
+  /* مفتاح 1.7.x–1.8.1 المؤقت (الاسم الذي لم يُنشر) — يُقرأ مرة للترحيل. */
+  const LEGACY_SETTINGS_KEYS = ['dsh-sidebar-status.settings.v1']
 
   const DEFAULTS = {
     theme: 'classic',
@@ -215,7 +217,10 @@
   function loadSettings() {
     const out = Object.assign({}, DEFAULTS, { pins: [] })
     try {
-      const raw = window.localStorage.getItem(SETTINGS_KEY)
+      let raw = window.localStorage.getItem(SETTINGS_KEY)
+      for (let i = 0; !raw && i < LEGACY_SETTINGS_KEYS.length; i++) {
+        raw = window.localStorage.getItem(LEGACY_SETTINGS_KEYS[i])
+      }
       if (!raw) return out
       const data = JSON.parse(raw)
       if (!data || typeof data !== 'object') return out
@@ -290,7 +295,7 @@
 
   function exportSettings() {
     return JSON.stringify({
-      name: 'dsh-sidebar-status',
+      name: 'dsh-sidebar-tint',
       version: VERSION,
       exportedAt: new Date().toISOString(),
       theme: settings.theme,
@@ -313,7 +318,7 @@
       return false
     }
     if (!data || typeof data !== 'object') return false
-    if (data.name && data.name !== 'dsh-sidebar-status') {
+    if (data.name && data.name !== 'dsh-sidebar-tint' && data.name !== 'dsh-sidebar-status') {
       flashPanel(t('importedOther') + ': ' + String(data.name).slice(0, 40))
       return false
     }
@@ -1107,7 +1112,7 @@
       if (action) {
         const which = action.getAttribute('data-action')
         if (which === 'export') {
-          const ok = download(exportSettings(), 'dsh-sidebar-status-settings.json')
+          const ok = download(exportSettings(), 'dsh-sidebar-tint-settings.json')
           flashPanel(ok ? t('exported') : t('exportFailed'))
         } else if (which === 'import') {
           importFromFile()
@@ -1243,7 +1248,7 @@
     if (warned) return
     warned = true
     try {
-      console.warn('[dsh-sidebar-status] لم يُعثر على شجرة الجلسات — الأرجح أن بنية الشريط تغيّرت بعد ترقية DSH.')
+      console.warn('[dsh-sidebar-tint] لم يُعثر على شجرة الجلسات — الأرجح أن بنية الشريط تغيّرت بعد ترقية DSH.')
     } catch (err) {
       /* حتى التحذير لا يكسر الصفحة */
     }
