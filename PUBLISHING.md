@@ -7,7 +7,7 @@
 | البند | الحالة | الدليل |
 |---|---|---|
 | `package.json` | **1.8.1** باسم `dsh-sidebar-tint` | `npm run build` ⇒ `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
-| الحزمة | **مبنية ومحزَّمة** | `npm pack` ⇒ **19 ملفًا** · **391.8 kB مضغوط** · **620.6 kB مفكوك** · shasum `d8c38994…` |
+| الحزمة | **مبنية ومحزَّمة** | `npm pack` ⇒ **19 ملفًا** · **422.8 kB مضغوط** · **639.9 kB مفكوك** · shasum `a77e2224…` |
 | اسم npm | **مملوك لنا** — `dsh-sidebar-tint@1.6.0` منشور | `npm view dsh-sidebar-tint maintainers` ⇒ `smsmy` |
 | الاسم المرفوض | `dsh-sidebar-status` مملوك لـ`sunzphy18` | `npm view dsh-sidebar-status maintainers` ⇒ `sunzphy18 <sunzphy18@gmail.com>` |
 | مستودع GitHub | `SMSMy/dsh-sidebar-tint` — **يبقى كما هو** | لا Rename: مدخل القائمة والـPR مبنيّان على هذا الاسم |
