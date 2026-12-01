@@ -1,89 +1,186 @@
-/* dsh-sidebar-tint — تمييز المجلد عن المحادثة.
-   ⚠ هذه العلامة نفسها حارس الدفع: أبقِها في أول الورقة دائمًا. */
+/* dsh-sidebar-status — حالة الشريط الجانبي: تمييز المجلد عن المحادثة، حالة كل جلسة،
+   وسيلة تحكّم مصغّرة (سمات · قوة · إخفاء الفارغ · تثبيت سريع).
+   ⚠ هذه العلامة نفسها حارس الدفع: أبقِها في أول الورقة دائمًا.
+   (الاسم القديم dsh-sidebar-tint مذكور أدناه للتوافق مع نسخة المحمّل المخزَّنة.) */
 
 /* ══════════════════════════════════════════════════════════════════
    PREFIX-FREE SELECTORS — الجزء الثابت من الاسم فقط
    ══════════════════════════════════════════════════════════════════
    الأصناف مُجزَّأة (CSS Modules) في البناء: `<بصمة>_<اسم>`. البصمة تتغيّر
    في كل إصدار، والاسم يبقى ⇒ نطابق **الاسم وحده** باحتواء النصّ، ولا
-   نثبّت أي بادئة. كل المحددات المستعملة في هذه الورقة مجمَّعة هنا مرجعًا
-   واحدًا (وتتكرر حرفيًّا في القواعد أدناه):
+   نثبّت أي بادئة:
 
      صفّ مساحة العمل ....... [class*="_projectRow"]
      صفّ المحادثة ........... [class*="_sessionRow"]
      عنوان الصفّين .......... [class*="_title"]
      أيقونة المجلد .......... [class*="_folder"]
-     المحادثة المفتوحة ....... [class*="_selected"]
-       ⚠ تُكتب مرتين متجاورتين في قاعدتها (‏0,4,0) لتغلب قاعدة التطبيق
-       اللاحقة — التفصيل في تعليق قسم «أنت هنا» أدناه.
-     حاوية نصّ المجلد ........ [class*="_projectText"]
-     وعاء المجلد (صفّه+جلساته) [class*="_groupSection"]
-     زرّ فيض الجلسات ......... [class*="_sessionOverflowButton"]
      أزرار الصفّ عند التحويم .. [class*="_rowActions"]
-     خانة حالة الجلسة (أصلية) . [class*="slot"] [data-state]
-       القيم المقيسة: ongoing (يعمل) · warning (ينتظر المستخدم) · done
-       (انتهى ولم يُفتح) · idle — وللجلسات الخاملة لا عنصر حالة أصلًا.
-     حافة الحالة (زائفة) ...... .dsh-st-live/.dsh-st-wait/.dsh-st-done
-       حافة يسرى واحدة بـinset box-shadow في الموضع نفسه لكل حالة:
-       زرقاء 2px تعمل · برتقالية 3px تتنفّس تنتظر · خضراء 3px ثابتة انتهت.
-       (الموجة والطرفان من تصميم 1.5.2 وقد أُلغيا في 1.6.0.)
-     دليل التعشيش (زائفة) ....._sessionRow::after
-       خطّ 1px عند x=9px يربط الجلسات بمجلدها (لا وسم DOM إضافي).
-     حالة المجلد (aggregate) .. [data-dsh-agg="wait"|"live"]
-       يكتبها سكربت الحالة على صفّ المجلد من الجلسات الظاهرة تحته، فتُلوَّن
-       شارة العدّ وأيقونة المجلد. المجلد المطويّ يبقى رماديًّا (بياناته ليست
-       في DOM).
+     المحادثة المفتوحة ....... [class*="_selected"]
+     وعاء المجلد (صفّه+جلساته) [class*="_groupSection"]
+     وعاء الشريط ............. [data-sidebar-list-area]
+     ترويسة القسم ............ [data-sidebar-workspace-header]
 
-   ⚠ درس مقيس (2026-10-17 → 2026-11-30): البصمة تتغيّر في كل بناء:
-   0.2.0-rc.2 ⇒ صفوف `hIlkoa_` وأوعية `_9lTDKa_` · 0.2.2-rc.5 ⇒ صفوف
-   `wnFoaW_` وأوعية `GAkraW_`. والبادئة المثبَّتة تموت **صامتة** بعد
-   الترقية: الورقة تُحقن ولا تطابق شيئًا، فلا خطأ ولا تحذير. لذلك لا
-   بادئة هنا إطلاقًا — كما تفعل سكربتات العدّ والحالة منذ 1.5.0. والشرطة
-   السفلية في `_projectRow` تمنع مطابقة أي صنف عابر يحتوي الكلمة.
-   ⚠ درس مقيس ثانٍ: `_projectText` **flex-direction: column** ⇒ ما
-   يُلحق بها يقع في سطر ثانٍ تحت العنوان. الشارة تُلحق بـ`projectRow`
-   (الصفّ الأفقي) لا بها.
-   إن توقّفت الإضافة بعد ترقية DSH فالأرجح أن **أسماء الأجزاء** نفسها
-   تغيّرت (لا البصمة): افحص اسم الصنف الفعلي في التطبيق ثم حدّث الجزء
-   الثابت هنا وفي src/count.js و src/status.js، وأعد تحميل الصفحة —
-   الورقة تُقرأ من القرص عند كل طلب.
+   ⚠ درس مقيس: البصمة تتغيّر في كل بناء (0.2.0-rc.2: `hIlkoa_` ·
+   0.2.2-rc.5: `wnFoaW_`). والبادئة المثبَّتة تموت **صامتة** بعد الترقية.
+   إن توقّفت الإضافة فالأرجح أن **أسماء الأجزاء** تغيّرت: افحص اسم الصنف
+   الفعلي في التطبيق ثم حدّث الجزء الثابت هنا وفي src/count.js و src/status.js.
    ══════════════════════════════════════════════════════════════════ */
 
+/* ── الأساس: قيم «كلاسيكي» + اشتقاق الألوان من الشدة ─────────────────
+   `--dsh-st-i` شدة التلوين 0..1 يضبطها السكربت من الإعدادات (شريط التمرير).
+   كل لون شفّاف = قناة rgb + ألفا خام (‑a) يُضرب في الشدة عند الاستخدام،
+   فلا نحتاج إلى نسخة لكل سمة من كل قيمة مشتقة. */
 :root {
-  --dsh-st-folder-top: rgba(255, 255, 255, .09);
-  --dsh-st-folder-bottom: rgba(255, 255, 255, .05);
-  --dsh-st-folder-top-hover: rgba(255, 255, 255, .13);
-  --dsh-st-folder-bottom-hover: rgba(255, 255, 255, .08);
-  --dsh-st-folder-ring: rgba(255, 255, 255, .07);
+  --dsh-st-i: 1;
+
+  /* مجلد */
+  --dsh-st-folder-rgb: 255 255 255;
+  --dsh-st-folder-top-a: .09;
+  --dsh-st-folder-bottom-a: .05;
+  --dsh-st-folder-top-hover-a: .13;
+  --dsh-st-folder-bottom-hover-a: .08;
+  --dsh-st-folder-ring-rgb: 255 255 255;
+  --dsh-st-folder-ring-a: .07;
   --dsh-st-folder-fg: #ffffff;
   --dsh-st-folder-icon: #6fb7ff;
+
+  /* محادثة */
   --dsh-st-session-fg: rgba(249, 250, 251, .68);
   --dsh-st-session-fg-hover: rgba(249, 250, 251, .95);
-  /* اللون الفاصل على حافة الجلسة النشطة. اجعله transparent لإطفائه. */
+  --dsh-st-session-size: 13.5px;
+
+  /* «أنت هنا» */
   --dsh-st-accent: #6fb7ff;
-  /* «أنت هنا»: معطف أزرق على صفّ المحادثة المفتوحة + حدّ فاصل. */
-  --dsh-st-active-bg: rgba(111, 183, 255, .20);
-  --dsh-st-active-edge: 3px;
-  /* حالات المحادثة (يكتبها سكربت الحالة src/status.js):
-     يعمل · ينتظر جواب المستخدم · انتهى ولم يُفتح بعد. */
+  --dsh-st-active-rgb: 111 183 255;
+  --dsh-st-active-a: .20;
+  --dsh-st-active-edge: calc(3px * var(--dsh-st-i));
+
+  /* حالات المحادثة (يكتبها src/status.js) */
   --dsh-st-live: #6fb7ff;
   --dsh-st-wait: #ffb454;
   --dsh-st-done: #4ade80;
-  /* حافة الحالة: لون واحد للموضع الواحد. «يعمل» أرفع وأهدأ لأنها حالة خلفية،
-     و«ينتظر» أسمك وأصخب لأنه يخصّ المستخدم. */
-  --dsh-st-live-edge: rgba(111, 183, 255, .9);
-  --dsh-st-wait-edge: rgba(255, 180, 84, .95);
-  --dsh-st-wait-edge-faint: rgba(255, 180, 84, .34);
-  --dsh-st-done-edge: rgba(74, 222, 128, .92);
-  /* دليل التعشيش: خطّ عمودي رقيق يربط صفوف الجلسات بمجلدها. */
-  --dsh-st-guide: rgba(255, 255, 255, .055);
+  --dsh-st-done-stale: #86b99a;
+  --dsh-st-live-w: calc(2px * var(--dsh-st-i));
+  --dsh-st-wait-w: calc(3px * var(--dsh-st-i));
+  --dsh-st-done-w: calc(3px * var(--dsh-st-i));
+  --dsh-st-live-edge-a: .9;
+  --dsh-st-wait-edge-a: .95;
+  --dsh-st-done-edge-a: .92;
+
+  /* دليل التعشيش */
+  --dsh-st-guide-rgb: 255 255 255;
+  --dsh-st-guide-a: .055;
   --dsh-st-guide-x: 9px;
-  /* شارة عدّ الجلسات على كل مجلد (يُنشئها سكربت العدّ). */
-  --dsh-st-count-bg: rgba(255, 255, 255, .08);
+
+  /* شارة العدّ */
+  --dsh-st-count-rgb: 255 255 255;
+  --dsh-st-count-bg-a: .08;
   --dsh-st-count-fg: rgba(255, 255, 255, .78);
   --dsh-st-count-size: 11px;
   --dsh-st-count-box: 22px;
+
+  /* التثبيت السريع + أدوات */
+  --dsh-st-pin: #ffd166;
+  --dsh-st-pin-bg: rgba(255, 209, 102, .16);
+  --dsh-st-tool-fg: rgba(226, 232, 240, .72);
+  --dsh-st-tool-bg: rgba(255, 255, 255, .06);
+  --dsh-st-tool-bg-hover: rgba(255, 255, 255, .12);
+  --dsh-st-panel-bg: #171a20;
+  --dsh-st-panel-border: rgba(255, 255, 255, .11);
+  --dsh-st-panel-fg: #e8eaf0;
+  --dsh-st-panel-muted: #9aa3b2;
+  --dsh-st-panel-control: rgba(255, 255, 255, .06);
+  --dsh-st-panel-control-hover: rgba(255, 255, 255, .12);
+
+  /* قيم مشتقة */
+  --dsh-st-folder-top: rgba(var(--dsh-st-folder-rgb) / calc(var(--dsh-st-folder-top-a) * var(--dsh-st-i)));
+  --dsh-st-folder-bottom: rgba(var(--dsh-st-folder-rgb) / calc(var(--dsh-st-folder-bottom-a) * var(--dsh-st-i)));
+  --dsh-st-folder-top-hover: rgba(var(--dsh-st-folder-rgb) / calc(var(--dsh-st-folder-top-hover-a) * var(--dsh-st-i)));
+  --dsh-st-folder-bottom-hover: rgba(var(--dsh-st-folder-rgb) / calc(var(--dsh-st-folder-bottom-hover-a) * var(--dsh-st-i)));
+  --dsh-st-folder-ring: rgba(var(--dsh-st-folder-ring-rgb) / calc(var(--dsh-st-folder-ring-a) * var(--dsh-st-i)));
+  --dsh-st-active-bg: rgba(var(--dsh-st-active-rgb) / calc(var(--dsh-st-active-a) * var(--dsh-st-i)));
+  --dsh-st-live-edge: rgba(111 183 255 / calc(var(--dsh-st-live-edge-a) * var(--dsh-st-i)));
+  --dsh-st-wait-edge: rgba(255 180 84 / calc(var(--dsh-st-wait-edge-a) * var(--dsh-st-i)));
+  --dsh-st-done-edge: rgba(74 222 128 / calc(var(--dsh-st-done-edge-a) * var(--dsh-st-i)));
+  --dsh-st-guide: rgba(var(--dsh-st-guide-rgb) / calc(var(--dsh-st-guide-a) * var(--dsh-st-i)));
+  --dsh-st-count-bg: rgba(var(--dsh-st-count-rgb) / calc(var(--dsh-st-count-bg-a) * var(--dsh-st-i)));
 }
+
+/* ── سمة «داكن جدًا»: أخفت وأهدأ — للمحطّات الليلية ───────────────── */
+:root[data-dsh-st-theme="darker"] {
+  --dsh-st-folder-top-a: .045;
+  --dsh-st-folder-bottom-a: .022;
+  --dsh-st-folder-top-hover-a: .08;
+  --dsh-st-folder-bottom-hover-a: .05;
+  --dsh-st-folder-ring-a: .05;
+  --dsh-st-folder-fg: #f8fafc;
+  --dsh-st-folder-icon: #7ab8ff;
+  --dsh-st-session-fg: rgba(226, 232, 240, .62);
+  --dsh-st-session-fg-hover: rgba(241, 245, 249, .9);
+  --dsh-st-active-a: .14;
+  --dsh-st-live-edge-a: .8;
+  --dsh-st-wait-edge-a: .88;
+  --dsh-st-done-edge-a: .82;
+  --dsh-st-guide-a: .04;
+  --dsh-st-count-bg-a: .06;
+}
+
+/* ── سمة «فاتح»: قرص فاتح بعنوان داكن فوق شريط داكن ────────────────── */
+:root[data-dsh-st-theme="light"] {
+  --dsh-st-folder-rgb: 248 250 252;
+  --dsh-st-folder-top-a: .92;
+  --dsh-st-folder-bottom-a: .82;
+  --dsh-st-folder-top-hover-a: 1;
+  --dsh-st-folder-bottom-hover-a: .92;
+  --dsh-st-folder-ring-rgb: 15 23 42;
+  --dsh-st-folder-ring-a: .22;
+  --dsh-st-folder-fg: #0f172a;
+  --dsh-st-folder-icon: #2563eb;
+  --dsh-st-session-fg: rgba(241, 245, 249, .8);
+  --dsh-st-session-fg-hover: #ffffff;
+  --dsh-st-accent: #60a5fa;
+  --dsh-st-active-rgb: 96 165 250;
+  --dsh-st-active-a: .24;
+  --dsh-st-live: #60a5fa;
+  --dsh-st-wait: #f59e0b;
+  --dsh-st-done: #22c55e;
+  --dsh-st-done-stale: #6f9a7d;
+  --dsh-st-guide-rgb: 226 232 240;
+  --dsh-st-guide-a: .08;
+  --dsh-st-count-rgb: 15 23 42;
+  --dsh-st-count-bg-a: .12;
+  --dsh-st-count-fg: #0f172a;
+  --dsh-st-pin: #b45309;
+  --dsh-st-pin-bg: rgba(180, 83, 9, .16);
+}
+
+/* ── سمة «هادئ»: ألوان منزوعة التشبّع لشريط رمادي ──────────────────── */
+:root[data-dsh-st-theme="muted"] {
+  --dsh-st-folder-rgb: 148 163 184;
+  --dsh-st-folder-top-a: .09;
+  --dsh-st-folder-bottom-a: .05;
+  --dsh-st-folder-top-hover-a: .14;
+  --dsh-st-folder-bottom-hover-a: .08;
+  --dsh-st-folder-ring-a: .07;
+  --dsh-st-folder-fg: #e2e8f0;
+  --dsh-st-folder-icon: #94a3b8;
+  --dsh-st-session-fg: rgba(203, 213, 225, .58);
+  --dsh-st-session-fg-hover: rgba(226, 232, 240, .88);
+  --dsh-st-accent: #93a7bd;
+  --dsh-st-active-rgb: 147 167 189;
+  --dsh-st-active-a: .16;
+  --dsh-st-live: #93a7bd;
+  --dsh-st-wait: #d8b07a;
+  --dsh-st-done: #8fbf9f;
+  --dsh-st-done-stale: #789c88;
+  --dsh-st-live-edge-a: .72;
+  --dsh-st-wait-edge-a: .8;
+  --dsh-st-done-edge-a: .75;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   المجلد والمحادثة
+   ══════════════════════════════════════════════════════════════════ */
 
 /* ── المساحة (المجلد): قرصٌ متدرّج، عنوان ثقيل، أيقونة ملوّنة ── */
 [class*="_projectRow"] {
@@ -92,8 +189,7 @@
   margin-top: 8px;
 }
 /* تحويم يُعلن أن الصف قابل للنقر/الطي — بطبقة صورة فوق التدرّج الأصلي
-   حتى لا يُستبدل التدرّج بلون مسطح. (لا transition هنا عمدًا: التحويم
-   يغيّر background-image فقط، وكان إعلان background السابق ميتًا بلا أثر.) */
+   حتى لا يُستبدل التدرّج بلون مسطح. */
 [class*="_projectRow"]:hover {
   background-image: linear-gradient(180deg, var(--dsh-st-folder-top-hover) 0%, var(--dsh-st-folder-bottom-hover) 100%);
 }
@@ -105,18 +201,14 @@
 
 /* ── المحادثة: أهدأ وأصغر قليلًا، فتقع تحت المجلد لا بجانبه ── */
 [class*="_sessionRow"] {
-  /* سياق الاحتواء لدليل التعشيش (::after) — لا يغيّر التخطيط. */
+  /* سياق الاحتواء لدليل التعشيش (::after) والشارات المطلقة. */
   position: relative;
   transition: background-color 140ms ease;
 }
 
-/* دليل التعشيش (قرار 1.6.0): خطّ 1px تحت أيقونة المجلد يربط الجلسات بها.
-   يعتمد على ::after على الصفّ نفسه — لا عقدة DOM إضافية، ولا حشو، ولا
-   تغيير في ارتفاع 32px. يبدأ قبل الصفّ 2px وينتهي بعده 2px فيلتحم بين
-   الصفوف المتتالية كخطّ واحد، وتقطعه فواصل 2px بين الأغلفة (مقبولة: تعطي
-   إيقاعًا بدل حبلٍ صريح). z-index:0 والنصّ فوقه (أبناء الصفّ z-index:1).
-   ⚠ لا `:last-child` لتقصيره عند آخر جلسة: صفوف التطبيق مغلَّفة في وعاء
-   لكلٍّ منها، فـ:last-child يتحقّق على كلها ويهدّ الخطّ. */
+/* دليل التعشيش: خطّ 1px تحت أيقونة المجلد يربط الجلسات بها.
+   يعتمد على ::after على الصفّ نفسه — لا عقدة DOM إضافية، ولا تغيير ارتفاع.
+   يبدأ قبل الصفّ 2px وينتهي بعده 2px فيلتحم بين الصفوف المتتالية. */
 [class*="_sessionRow"]::after {
   content: "";
   position: absolute;
@@ -128,33 +220,22 @@
   pointer-events: none;
   background: var(--dsh-st-guide);
 }
-/* النصّ فوق الموجة: كل أبناء الصفّ المباشرين فوق الطبقة z-index:0.
-   position:relative لا يغيّر التخطيط (كلهم static أصلًا، مقيس حيًّا 2026-10-17). */
+/* النصّ فوق الدليل والحافة: كل أبناء الصفّ المباشرين فوق الطبقة z-index:0. */
 [class*="_sessionRow"] > * {
   position: relative;
   z-index: 1;
 }
 [class*="_sessionRow"] [class*="_title"] {
   color: var(--dsh-st-session-fg);
-  font-size: 13.5px;
+  font-size: var(--dsh-st-session-size);
   transition: color 120ms ease;
 }
 [class*="_sessionRow"]:hover [class*="_title"] { color: var(--dsh-st-session-fg-hover); }
-/* ── «أنت هنا»: المحادثة المفتوحة ──
-   الأزرق الصريح كخلفية مرفوض: تباين النصّ الأبيض عليه 2.12 فقط. والمعتَّم 22%
-   يعطي 14.2 مع الأبيض و1.37 فرقًا عن خلفية الصفحة ⇒ يُرى ولا يضرّ القراءة.
-   والخلفية لون مسطح لا تدرّج اتجاهي، والحدّ فيزيائي (inset) لا منطقي، فلا
-   يعتمد شيء هنا على direction — وهو متغيّر في هذا الشريط (dsh-arabic).
 
-   ⚠ درس مقيس (إصلاح 1.2.1) — لماذا المحدِّد مكرَّرًا مرتين:
-   التطبيق يعلن `._sessionRow._selected { background:
-   var(--dsw-alias-interactive-bg-hover) }` بنوعية (0,2,0) في ورقة **لاحقة**
-   (فهرس 30) مقابل ورقتنا في الفهرس 1. وبالنوعية المتعادلة كان الترتيب يحكم
-   ⇒ الخلفية المحسوبة كانت rgba(255,255,255,.08) من التطبيق لا معطفنا الأزرق
-   (بينما ظهر الحدّ، لأن التطبيق لا يعلن box-shadow للصفّ أصلًا).
-   تكرار محدِّد السمة مرتين يرفع نوعيتنا إلى (0,4,0): أعلى من قاعدة التطبيق
-   ومن أي حالة `:hover` لها، فنفوز بمعزل عن موضع الورقة — بلا `!important`
-   وبلا تغيير أي قيمة لونية. لا تُقلّص التكرار عند تنظيف الورقة. */
+/* ── «أنت هنا»: المحادثة المفتوحة ──
+   ⚠ لماذا المحدِّد مكرَّرًا مرتين: التطبيق يعلن خلفية `_selected` بنوعية
+   (0,2,0) في ورقة لاحقة، والتكرار يرفع نوعيتنا إلى (0,4,0) فنفوز بلا
+   `!important`. لا تُقلّص التكرار عند تنظيف الورقة. */
 [class*="_sessionRow"][class*="_selected"][class*="_sessionRow"][class*="_selected"] {
   background: var(--dsh-st-active-bg);
   box-shadow: inset var(--dsh-st-active-edge) 0 0 var(--dsh-st-accent);
@@ -164,11 +245,7 @@
   font-weight: 600;
 }
 
-/* ── عنوان المجلد: يأخذ المساحة المرنة ويُقصّ بثلاث نقاط ──
-   التطبيق يضبط ellipsis على _title أصلًا (مقيس: overflow hidden +
-   nowrap + text-overflow ellipsis + min-width 0)، وهذه القواعد تُثبّته
-   دفاعيًّا: مع أطول اسم عربي أو لاتيني يبقى العدّ ظاهرًا كاملًا ولا يُزحزح
-   شيء خارج الصفّ. */
+/* ── عنوان المجلد: يأخذ المساحة المرنة ويُقصّ بثلاث نقاط ── */
 [class*="_projectRow"] [class*="_projectText"] { min-width: 0; }
 [class*="_projectRow"] [class*="_projectText"] > [class*="_title"] {
   min-width: 0;
@@ -178,27 +255,20 @@
 }
 
 /* ── شارة عدّ الجلسات ──
-   وسم مستقل `.dsh-st-count` يُنشئه سكربت العدّ **آخرَ عنصر في صفّ المجلد**
-   (_projectRow: صفٌّ أفقي، gap 6px، padding 0 8px) ⇒ تقع في نهاية
-   الصفّ أقصى اليمين في الهيكل LTR، متمركزة رأسيًّا مع العنوان بلا التفاف
-   (الصفّ flex-wrap:nowrap؛ والشارة flex:0 0 auto فلا تتقلّص ولا تنزل سطرًا).
-   ⚠ لا تُلحق بالشارة بحاوية النصّ projectText: هي flex-direction:column
-   فينزل العدّ سطرًا ثانيًا وسط الصفّ (العيب الذي أبلغ عنه المالك في 1.1.0).
-   تُعرض عند n>0 فقط.
-   ⚠ حدّ المقاس (مقصود ومقيس): `min-width:22px` مع `padding:0 4px` تعني
-   **دائرة 22px** للأعداد من رقم واحد إلى رقمين (أوسع عددين 99: نصّ ~12.2px
-   + 8px حشو ≈ 20.2 < 22 ⇒ الحدّ الأدنى يحكم فلا يتغيّر المقاس). وعند بلوغ
-   المجلد **100 جلسة أو أكثر** (ثلاثة أرقام) يتجاوز المحتوى الحدَّ الأدنى
-   فيتوسّع العنصر إلى **كبسولة بيضاوية** بارتفاع 22px وعرض ~26px
-   (‏border-radius:999px تبقى كما هي). العدد لا يُقصّ ولا يُختصر — الكبسولة
-   أولى من رقم ناقص. لم يُرصد هذا في الشريط الحيّ (أقصى عدّ مقيس 28). */
+   وسم `.dsh-st-count` يُنشئه src/count.js **آخرَ عنصر في صفّ المجلد**
+   (_projectRow صفٌّ أفقي) ⇒ تقع في نهاية الصفّ، متمركزة رأسيًّا بلا التفاف.
+   ⚠ لا تُلحق بحاوية النصّ projectText: هي flex-direction:column فينزل العدّ
+   سطرًا ثانيًا (العيب المُبلَّغ في 1.1.0).
+   الحدّ الأدنى 22px يجعلها دائرة لعدد من رقم إلى رقمين، وكبسولة عند 100+. */
 .dsh-st-count {
+  position: relative;
   flex: 0 0 auto;
   align-self: center;
   margin-left: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0;
   box-sizing: border-box;
   min-width: var(--dsh-st-count-box);
   height: var(--dsh-st-count-box);
@@ -211,17 +281,49 @@
   line-height: 1;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+  -webkit-user-select: none;
+  user-select: none;
 }
+.dsh-st-count:hover { box-shadow: inset 0 0 0 1px var(--dsh-st-folder-ring); }
+.dsh-st-count-n { display: block; }
 
-/* ── الشارة تحمل أعلى حالةٍ في المجلد (قرار 1.6.0) ──
-   يكتب سكربت الحالة `data-dsh-agg="wait"|"live"` على صفّ المجلد انطلاقًا من
-   الجلسات **الظاهرة** تحته (‏status.js يجمعها في كل جولة). فتُقرأ حالة المجلد
-   من صفّه قبل النزول إلى أبنائه: نظرة واحدة على عمود الشارات تكفي لمعرفة
-   أي مجلد فيه ما ينتظرك.
-   ⚠ حدّ صريح: المجلد **المطويّ** لا تُعرض جلساته في DOM أصلًا
-   (`group.sessions = []` عند الطيّ)، فلا يمكن الجمع منه — ويبقى رماديًّا.
-   لا نخترع لونًا من ذاكرة قديمة كي لا يكذب المجلد على المستخدم.
-   «ينتظر» يغلب «يعمل» عمدًا: ما يخصّ المستخدم أهمّ من نشاطٍ لا يخصّه. */
+/* عدد الجلسات المنتظِرة **داخل** الشارة: رقم صغير بلون «ينتظر» بعد فاصل نقطي.
+   يظهر فقط حين wait > 0، فيبقى الشكل دائرة 22px في الحالة العادية. */
+.dsh-st-count-w {
+  display: none;
+  margin-inline-start: 3px;
+  padding-inline-start: 3px;
+  border-inline-start: 1px solid rgba(255, 180, 84, .45);
+  color: var(--dsh-st-wait);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+.dsh-st-count[data-wait]:not([data-wait="0"]) .dsh-st-count-w { display: block; }
+
+/* ── الحلقة: تقدّم المهمة حول الشارة (قاعدة conic) ──
+   `--dsh-st-p` نسبة 0..100 يضبطها السكربت من مشروع goal للجلسات.
+   الحلقة تُرسم فقط إذا كانت البيانات موجودة (data-progress="1").
+   ⚠ حقل «نسبة إنجاز» لا يوجد في DSH كحقل مستقل؛ نقرأ goal.roundsStarted /
+   maxGoalRounds أو phase=complete، وإلا لا نرسم شيئًا (لا نخترع رقمًا). */
+.dsh-st-count[data-progress="1"]::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  background: conic-gradient(var(--dsh-st-ring) calc(var(--dsh-st-p, 0) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+:root { --dsh-st-ring: rgba(255, 255, 255, .55); }
+:root[data-dsh-st-theme="light"] { --dsh-st-ring: rgba(15, 23, 42, .55); }
+
+/* ── الشارة تحمل أعلى حالةٍ في المجلد ──
+   يكتب src/status.js `data-dsh-agg="wait"|"live"` على صفّ المجلد من كل جلسات
+   المجلد (بما فيها المطويّ، عبر byId) — لا من الصفوف الظاهرة فقط. */
 [class*="_projectRow"][data-dsh-agg="wait"] .dsh-st-count {
   background: rgba(255, 180, 84, .18);
   color: #ffc06e;
@@ -230,63 +332,29 @@
   background: rgba(111, 183, 255, .16);
   color: #9ecbff;
 }
-[class*="_projectRow"][data-dsh-agg="wait"] [class*="_folder"] { color: #ffb454; }
+[class*="_projectRow"][data-dsh-agg="wait"] [class*="_folder"] { color: var(--dsh-st-wait); }
 
-/* ── حالة المحادثة: حافةٌ يسرى واحدة، لونها وحدها يحمل الدلالة ──
-   يكتب سكربت الحالة (src/status.js) على صفّ الجلسة صنفًا واحدًا:
-     .dsh-st-live  الوكيل يعمل الآن        ⇒ حافة زرقاء 2px + شفرة ضوء تعبر الصفّ 6s
-     .dsh-st-wait  ينتظر جواب المستخدم     ⇒ حافة برتقالية 3px **تتنفّس** (الحركة الوحيدة)
-     .dsh-st-done  انتهى ولم يُفتح بعد     ⇒ حافة خضراء 3px، بلا حركة
-   الحالة تُقرأ من DOM التطبيق نفسه: [data-state] الأصلي داخل خانة الصفّ
-   (‏ongoing/warning/done) ولا يُلوَّن وضع لا وجود له في التطبيق.
+/* ══════════════════════════════════════════════════════════════════
+   حالة الجلسة: حافةٌ يسرى واحدة، لونها وحده يحمل الدلالة
+   ──────────────────────────────────────────────────────────────────
+     .dsh-st-live       يعمل الآن            ⇒ زرقاء 2px + شفرة ضوء تعبر الصفّ 6s
+     .dsh-st-wait       ينتظر جواب المستخدم  ⇒ برتقالية 3px **تتنفّس** 2s
+     .dsh-st-done       انتهى ولم يُفتح      ⇒ خضراء 3px ثابتة
+     .dsh-st-done-stale انتهى ولم يُفتح منذ >24h ⇒ خضراء باهتة بلا توهّج
+   ══════════════════════════════════════════════════════════════════ */
 
-   ⚠ قرار 1.6.0 — عكس 1.5.2: كان «يعمل» و«ينتظر» **موجةً** واحدة تختلف في اللون
-   فقط، وكان «انتهى» **طرفين** أخضرين. الآن قاعدة واحدة يحفظها العين:
-   **لون الحافة اليسرى = الحالة**، وفي الموضع نفسه لكل الصفوف ⇒ تُقرأ القائمة
-   بمسحٍ واحد على عمود واحد، لا بمقارنة أشكال مختلفة.
-   ⚠ حركتان بمعنيين مختلفين (1.6.1): «يعمل» شفرة ضوء زرقاء تعبر الصفّ
-   كل 6s (عملٌ يجري)، و«ينتظر» نبض برتقالي على الحافة كل 2s (شيءٌ يخصّك).
-   الفرق في الإيقاع والاتجاه يحمل الفرق في المعنى، بلا حاجة إلى لون جديد.
-   ⚠ الطرفان الأخضران أُلغيا: إطارٌ من طرفين يُقرأ «تحديد نطاق» لا «حالة».
-   والإطار نفسه أُبقي على الحافة اليسرى مثل بقية الحالات.
-   ⚠ prefers-reduced-motion: يتوقّف النبض وتبقى الحافة البرتقالية ظاهرة.
-
-   لماذا الحافة **فيزيائية** (يسار) لا منطقية (inline-start): الشريط كله LTR
-   (dsh-arabic لا يقلبه)، وinset box-shadow لا يعتمد على direction إطلاقًا
-   ⇒ آمن مع نصوص عربية داخل هيكل إنجليزي.
-   النصّ فوق الحافة: الأبناء المباشرون position:relative; z-index:1 والقاعدة
-   العامة أعلاه، والحافة z-index افتراضي خارج التخطيط ⇒ لا تزيد ارتفاع الصفّ
-   32px ولا تسرق النقر.
-
-   الأولوية (مقصودة، مرتّبة):
-     1) الصفّ المحدَّد (المفتوح) — معطّف أزرق + حدّ 3px، أعلى نوعية في الورقة
-        (0,4,0)؛ والسكربت لا يضيف «انتهى» لصفّ محدَّد أصلًا.
-     2) ينتظر المستخدم — برتقالي متنفّس.
-     3) يعمل — شفرة ضوء زرقاء تعبر الصفّ.
-     4) انتهى ولم يُفتح — أخضر ثابت.
-     5) خامل — لا شيء.
-   ⚠ النبض (animation) يغلب أي تصريح box-shadow عادي مهما ارتفعت نوعيته،
-   فصفّ «أنت هنا» المنتظِر يعرض خلفيته الزرقاء ونبضه البرتقالي معًا — وهذا
-   مقصود: الحالة لا تُخفى عن المستخدم في اللحظة التي ينظر فيها إليها. */
-
-/* الحافة الثابتة لكل حالة (بلا حركة) — والمعطّفة أعلاه تغلبها بالنوعية. */
 [class*="_sessionRow"].dsh-st-live {
-  box-shadow: inset 2px 0 0 var(--dsh-st-live-edge);
+  overflow: hidden; /* قصّ طرفَي الشفرة عند انحناء الصفّ */
+  box-shadow: inset var(--dsh-st-live-w) 0 0 var(--dsh-st-live-edge);
 }
 [class*="_sessionRow"].dsh-st-done {
-  box-shadow: inset 3px 0 0 var(--dsh-st-done-edge);
+  box-shadow: inset var(--dsh-st-done-w) 0 0 var(--dsh-st-done-edge);
+}
+[class*="_sessionRow"].dsh-st-done-stale {
+  box-shadow: inset var(--dsh-st-done-w) 0 0 rgba(134, 185, 154, .55);
 }
 
-/* ── «يعمل»: شفرة ضوء تعبر الصفّ — الحركة تعني «هناك عمل جارٍ الآن» ──
-   ⚠ أُعيدت في 1.6.1 بعد أن جرّب المالك صفًّا ساكنًا فوجده ميتًا: السكون لا
-   يقول «يعمل» بل «لا شيء». ثم طلب رفع التوهج قليلًا ⇒ التدرّج صار .26
-   والحافة .9 (كان .20 و.78). الدورة 6s أطول من 1.5.2 (5s) ليبقى هادئًا مع
-   التوهج الأعلى، ولا شيء منها يمسّ «ينتظر» (له نبضه) ولا «انتهى» (ثابت).
-   التنفيذ شريط ضوء 55% من عرض الصفّ بميل 12°، يُقصّ بـoverflow:hidden على
-   صفّ النشاط وحده، ويبقى خلف النصّ (أبناء الصفّ z-index:1). */
-[class*="_sessionRow"].dsh-st-live {
-  overflow: hidden; /* قصّ طرفَي الشفرة عند انحناء الصفّ 12px */
-}
+/* ── «يعمل»: شفرة ضوء تعبر الصفّ ── */
 [class*="_sessionRow"].dsh-st-live::before {
   content: "";
   position: absolute;
@@ -296,16 +364,14 @@
   width: 55%;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(111, 183, 255, .26) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(111 183 255 / calc(.26 * var(--dsh-st-i))) 50%, transparent 100%);
   transform: translateX(-120%) skewX(-12deg);
   animation: dsh-st-sheen 6s linear infinite;
 }
-
 @keyframes dsh-st-sheen {
   from { transform: translateX(-120%) skewX(-12deg); }
   to   { transform: translateX(220%)  skewX(-12deg); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   [class*="_sessionRow"].dsh-st-live::before {
     animation: none;
@@ -313,50 +379,400 @@
   }
 }
 
-/* «ينتظر»: الحافة الوحيدة المتحرّكة في الشريط — نبضٌ يُشعر ولا يستعرض.
-   ⚠ لا تُستثنى الجلسة المفتوحة (1.6.1): الاستثناء كان يُخفي الحركة حين ينظر
-   المستخدم إلى الجلسة المنتظِرة نفسها — وهي أهمّ لحظة. تبقى خلفية «أنت هنا»
-   الزرقاء كما هي، وتُبدَّل حافتها بنبض برتقالي. */
+/* «ينتظر»: النبض الوحيد في الشريط — حركةٌ بمعنى، لا زينة. */
 [class*="_sessionRow"].dsh-st-wait {
   animation: dsh-st-breathe 2s ease-in-out infinite;
 }
-
-/* توهّج داخلي يخفت مع الحافة: فرق الإضاءة هو ما يُرى فعلًا على صفّ 32px،
-   لا لون الحافة وحده. المدى .98 ↔ .28 مقصود ليكون واضحًا بلا صخب. */
 @keyframes dsh-st-breathe {
   0%, 100% {
-    box-shadow: inset 3px 0 0 rgba(255, 180, 84, .98),
-                inset 12px 0 16px -14px rgba(255, 180, 84, .55);
+    box-shadow: inset var(--dsh-st-wait-w) 0 0 rgba(255 180 84 / calc(.98 * var(--dsh-st-i))),
+                inset 12px 0 16px -14px rgba(255 180 84 / calc(.55 * var(--dsh-st-i)));
   }
   50% {
-    box-shadow: inset 3px 0 0 rgba(255, 180, 84, .28),
-                inset 12px 0 16px -14px rgba(255, 180, 84, 0);
+    box-shadow: inset var(--dsh-st-wait-w) 0 0 rgba(255 180 84 / calc(.28 * var(--dsh-st-i))),
+                inset 12px 0 16px -14px rgba(255 180 84 / 0);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   [class*="_sessionRow"].dsh-st-wait {
     animation: none;
-    box-shadow: inset 3px 0 0 var(--dsh-st-wait-edge),
-                inset 12px 0 16px -14px rgba(255, 180, 84, .45);
+    box-shadow: inset var(--dsh-st-wait-w) 0 0 var(--dsh-st-wait-edge),
+                inset 12px 0 16px -14px rgba(255 180 84 / calc(.45 * var(--dsh-st-i)));
   }
 }
 
-/* عنوان الجلسة يعكس الاستحقاق لا النشاط: البرتقالي يعلو فوق الجميع. */
 [class*="_sessionRow"].dsh-st-wait [class*="_title"] { color: #ffd7a3; }
 [class*="_sessionRow"].dsh-st-live [class*="_title"] { color: rgba(249, 250, 251, .86); }
+[class*="_sessionRow"].dsh-st-done-stale [class*="_title"] { color: rgba(226, 240, 230, .72); }
 
-/* ── تباعد الحروف ──
-   لا قاعدة للعربية هنا عن قصد: قياس حيّ أثبت أن letter-spacing (حتى عند 2px)
-   **لا يقطع وصل الحروف العربية**، لكنه يُباعد الكلمة بلا فائدة ⇒ القيمة الوحيدة
-   في هذه الورقة صفر، فلا حاجة لاستثناء.
-   ومن أراد تباعدًا لاتينيًّا فليضِفه بنفسه بعد إسناد سمات اللغة إلى عناوينه
-   (:lang(en) بتباعد .1px). وسبب عدم إدراجها هنا: الصفحة كلها lang="en"
-   (مقيس)، فقاعدة :lang(ar) لا تتحقّق أصلًا و:lang(en) تتحقّق بالموروث
-   ⇒ لا تمييز حقيقيًّا بين العربية واللاتينية في هذا الشريط. */
+/* ══════════════════════════════════════════════════════════════════
+   شريط الأدوات (صفّ رفيع فوق ترويسة «مساحات العمل»)
+   لماذا صفّ مستقل؟ ترويسة القسم الأصلية ممتلئة (بحث + خيارات العرض + إضافة
+   مساحة)؛ إلحاق زرّين بها يدفعهما خارج الحافة فيُقصّان (مقيس حيًّا: x=294
+   خارج عرض 276). الصفّ المستقل يمنحهما مكانًا ظاهرًا دائمًا.
+   ══════════════════════════════════════════════════════════════════ */
+.dsh-st-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 4px;
+  margin-block-start: 1px;
+  box-sizing: border-box;
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dsh-st-toolbar-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dsh-st-panel-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  text-align: left;
+  white-space: nowrap;
+  opacity: .78;
+}
+.dsh-st-toolbar-actions { display: flex; gap: 2px; flex: 0 0 auto; }
+.dsh-st-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsh-st-tool-fg);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.dsh-st-tool:hover { background: var(--dsh-st-tool-bg-hover); color: #fff; }
+.dsh-st-tool[aria-pressed="true"] { background: var(--dsh-st-tool-bg); color: #fff; }
+.dsh-st-tool svg { display: block; }
+.dsh-st-tool[data-dsh-st-active="1"] { color: var(--dsh-st-pin); }
 
+/* ══════════════════════════════════════════════════════════════════
+   لوحة الإعدادات
+   ══════════════════════════════════════════════════════════════════ */
+.dsh-st-panel {
+  position: fixed;
+  z-index: 9999;
+  box-sizing: border-box;
+  width: 252px;
+  padding: 12px;
+  border: 1px solid var(--dsh-st-panel-border);
+  border-radius: 12px;
+  background: var(--dsh-st-panel-bg);
+  color: var(--dsh-st-panel-fg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  direction: rtl;
+  text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dsh-st-panel[hidden] { display: none; }
+.dsh-st-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+.dsh-st-panel-close {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dsh-st-panel-muted);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.dsh-st-panel-close:hover { background: var(--dsh-st-panel-control-hover); color: #fff; }
+.dsh-st-label {
+  margin-block: 8px 5px;
+  color: var(--dsh-st-panel-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+.dsh-st-themes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.dsh-st-theme {
+  padding: 6px 2px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--dsh-st-panel-control);
+  color: var(--dsh-st-panel-fg);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.dsh-st-theme:hover { background: var(--dsh-st-panel-control-hover); }
+.dsh-st-theme[aria-pressed="true"] {
+  border-color: var(--dsh-st-accent);
+  background: color-mix(in srgb, var(--dsh-st-accent) 22%, transparent);
+  color: #fff;
+  font-weight: 700;
+}
+.dsh-st-range-row { display: flex; align-items: center; gap: 8px; }
+.dsh-st-range {
+  flex: 1;
+  height: 4px;
+  margin: 6px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--dsh-st-accent) 0%, var(--dsh-st-accent) var(--dsh-st-pct, 50%), rgba(255, 255, 255, .12) var(--dsh-st-pct, 50%));
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+.dsh-st-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--dsh-st-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.dsh-st-range-value {
+  min-width: 34px;
+  text-align: left;
+  color: var(--dsh-st-panel-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dsh-st-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-block: 3px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dsh-st-panel-fg);
+  font-family: inherit;
+  font-size: 11.5px;
+  text-align: right;
+  cursor: pointer;
+}
+.dsh-st-toggle:hover { background: var(--dsh-st-panel-control); }
+.dsh-st-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  transition: background-color 140ms ease;
+}
+.dsh-st-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 140ms ease;
+}
+.dsh-st-toggle[aria-pressed="true"] .dsh-st-switch { background: var(--dsh-st-accent); }
+.dsh-st-toggle[aria-pressed="true"] .dsh-st-switch::after { transform: translateX(-11px); }
+.dsh-st-buttons {
+  display: flex;
+  gap: 5px;
+  margin-block-start: 10px;
+}
+.dsh-st-button {
+  flex: 1;
+  padding: 5px 4px;
+  border: 1px solid var(--dsh-st-panel-border);
+  border-radius: 7px;
+  background: var(--dsh-st-panel-control);
+  color: var(--dsh-st-panel-fg);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.dsh-st-button:hover { background: var(--dsh-st-panel-control-hover); }
+.dsh-st-hint {
+  margin-block-start: 9px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--dsh-st-panel-border);
+  color: var(--dsh-st-panel-muted);
+  font-size: 10px;
+  line-height: 1.65;
+}
+.dsh-st-hint code {
+  color: var(--dsh-st-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+}
 
+/* ══════════════════════════════════════════════════════════════════
+   شريط المثبّتة (تثبيت سريع) — يُحقن قبل شجرة الجلسات
+   ══════════════════════════════════════════════════════════════════ */
+.dsh-st-pins {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 2px 0 6px;
+  padding: 5px 6px 6px;
+  border: 1px solid var(--dsh-st-panel-border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--dsh-st-panel-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+.dsh-st-pins[data-empty="1"] { display: none; }
+.dsh-st-pins-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-block-end: 4px;
+  color: var(--dsh-st-panel-muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.dsh-st-pins-head svg { color: var(--dsh-st-pin); }
+.dsh-st-pins-count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.dsh-st-pins-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.dsh-st-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--dsh-st-tool-bg);
+  color: var(--dsh-st-panel-fg);
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1.2;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.dsh-st-chip:hover { background: var(--dsh-st-tool-bg-hover); border-color: var(--dsh-st-panel-border); }
+.dsh-st-chip-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 5px 3px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.dsh-st-chip-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsh-st-chip-mark {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
+}
+.dsh-st-chip[data-state="live"] .dsh-st-chip-mark { background: var(--dsh-st-live); }
+.dsh-st-chip[data-state="wait"] .dsh-st-chip-mark { background: var(--dsh-st-wait); }
+.dsh-st-chip[data-state="done"] .dsh-st-chip-mark { background: var(--dsh-st-done); }
+.dsh-st-chip-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dsh-st-panel-muted);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dsh-st-chip-close:hover { background: rgba(255, 255, 255, .14); color: #fff; }
 
+/* زرّ التثبيت عند التحويم (مجلد/جلسة) */
+.dsh-st-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--dsh-st-tool-fg);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease, visibility 120ms;
+}
+[class*="_projectRow"]:hover .dsh-st-pin,
+[class*="_sessionRow"]:hover .dsh-st-pin,
+.dsh-st-pin:focus-visible,
+.dsh-st-pin[data-pinned="1"] { opacity: 1; visibility: visible; }
+.dsh-st-pin:hover { background: var(--dsh-st-tool-bg-hover); color: #fff; }
+.dsh-st-pin[data-pinned="1"] { color: var(--dsh-st-pin); }
 
+/* جلسة: الزرّ يطفو على الطرف الأيمن، ويُزاح يسارًا إن وُجدت نجمة إضافة أخرى.
+   ⚠ :has لجعل الحلّ تلقائيًّا بدل تكرار الأيقونتين فوق بعضهما. */
+[class*="_sessionRow"] > .dsh-st-pin {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+[class*="_sessionRow"]:has([class*="rowStar"], [class*="favorite"]) > .dsh-st-pin { right: 26px; }
 
+/* وميض عند الانتقال إلى عنصر مثبّت من الشريط */
+@keyframes dsh-st-flash {
+  0%   { box-shadow: inset 0 0 0 2px var(--dsh-st-pin); }
+  100% { box-shadow: inset 0 0 0 2px transparent; }
+}
+.dsh-st-flash { animation: dsh-st-flash 900ms ease-out 2; }
+@media (prefers-reduced-motion: reduce) {
+  .dsh-st-flash { animation: none; box-shadow: inset 0 0 0 2px var(--dsh-st-pin); }
+}
 
+/* ══════════════════════════════════════════════════════════════════
+   مفتاح «إخفاء المجلدات الفارغة» — يضع السكربت data-dsh-empty على الوعاء
+   ══════════════════════════════════════════════════════════════════ */
+:root[data-dsh-hide-empty="1"] [data-dsh-empty="1"] { display: none !important; }

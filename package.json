@@ -1,7 +1,7 @@
 {
-  "name": "dsh-sidebar-tint",
-  "version": "1.6.0",
-  "description": "تمييز مساحات العمل (المجلدات) عن المحادثات في الشريط الجانبي لـ DeepSeek Harness: صفّ المجلد قرصٌ فاتح بعنوان ثقيل وأيقونة ملوّنة وشارة دائرية بعدد الجلسات (وتأخذ الشارة لون أعلى حالةٍ بين الجلسات الظاهرة تحته)، والمحادثة أهدأ وأصغر تحته. وحالة كل جلسة حافةٌ يسرى واحدة: زرقاء 2px تعمل مع شفرة ضوء تعبر الصفّ، وبرتقالية 3px تتنفّس عند انتظارك، وخضراء 3px ثابتة عند الانتهاء غير المقروء — ودليل تعشيش رقيق يربط الجلسات بمجلدها. Sidebar tint for DeepSeek Harness: distinct workspace rows (tinted pill, bold title, colored folder icon, circular per-folder session badge that takes the loudest state underneath), quieter session rows, and one left edge per session state — blue running with a light sheen, breathing amber while it waits for you, static green when finished unread — plus a hairline nesting guide.",
+  "name": "dsh-sidebar-status",
+  "version": "1.7.0",
+  "description": "لوحة تحكّم مصغّرة في الشريط الجانبي لـ DeepSeek Harness: تمييز المجلد عن المحادثة، وحالة كل جلسة على حافة يسرى واحدة (زرقاء تعمل · برتقالية تنتظر · خضراء انتهى)، وشارة عدّ تعرض المنتظِرين وحلقة تقدّم المهمة، وأربع سمات جاهزة مع شريط «قوة تلوين»، وإخفاء المجلدات الفارغة، وتثبيت سريع للمجلدات والجلسات في شريط علوي، وتصدير/استيراد الإعدادات — كل ذلك CSS/JS بلا اعتماديات ولا شبكة. Sidebar status for DeepSeek Harness: distinct workspace rows, one left edge per session state, per-folder badge with waiting count and task-progress ring, four ready-made themes plus an intensity slider, hide-empty-folders, quick pinning, and settings export/import — dependency-free, no network.",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.ts",
@@ -22,8 +22,8 @@
   },
   "dshhub": {
     "schemaVersion": 1,
-    "displayName": "Sidebar Tint · تمييز المجلدات عن المحادثات",
-    "summary": "يفصل بصريًّا بين مساحات العمل (المجلدات) والمحادثات: قرص المجلد ووزنه وأيقونته، وشارة عدّ دائرية تأخذ لون أعلى حالة بين جلسته الظاهرة، وحافة يسرى واحدة لكل حالة (زرقاء تعمل مع شفرة ضوء، برتقالية تتنفّس عند الانتظار، خضراء ثابتة عند الانتهاء)، ودليل تعشيش 1px. كل شيء CSS/JS بلا اعتماديات ولا شبكة، والصفّ 32px بلا تغيير، والقيمة تُقرأ من القرص عند كل تحميل.",
+    "displayName": "Sidebar Status · حالة الشريط الجانبي",
+    "summary": "يجمع التمييز البصري وحالة الجلسات وأدوات التحكّم: قرص المجلد ووزنه وأيقونته، حافة يسرى واحدة لكل حالة (زرقاء تعمل مع شفرة ضوء، برتقالية تتنفّس عند الانتظار، خضراء ثابتة عند الانتهاء)، شارة عدد تعرض المنتظِرين داخل الشارة وحلقة تقدّم المهمة إن وُجد goal، أربع سمات (كلاسيكي/داكن جدًا/فاتح/هادئ) مع شريط قوة 0–100%، إخفاء المجلدات الفارغة، وتثبيت سريع في شريط علوي، وتصدير/استيراد الإعدادات. الحساب من React fiber (list.byId + workspaces) فيشمَل المجلد المطويّ. بلا اعتماديات ولا شبكة ولا صلاحيات.",
     "categories": [
       "Web UI",
       "المظهر"
@@ -54,8 +54,11 @@
     "README.ar.md",
     "PUBLISHING.md",
     "LICENSE",
+    "scripts/migrate-install.mjs",
     "assets/state-board-en.png",
-    "assets/state-board-ar.png"
+    "assets/state-board-ar.png",
+    "assets/status-sidebar-ar.png",
+    "assets/status-panel-ar.png"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -80,15 +83,17 @@
     "sidebar",
     "theme",
     "ui",
-    "session-list"
+    "session-list",
+    "pin",
+    "badge"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SMSMy/dsh-sidebar-tint.git"
+    "url": "git+https://github.com/SMSMy/dsh-sidebar-status.git"
   },
-  "homepage": "https://github.com/SMSMy/dsh-sidebar-tint#readme",
+  "homepage": "https://github.com/SMSMy/dsh-sidebar-status#readme",
   "bugs": {
-    "url": "https://github.com/SMSMy/dsh-sidebar-tint/issues"
+    "url": "https://github.com/SMSMy/dsh-sidebar-status/issues"
   }
 }

@@ -1,85 +1,106 @@
-# خطة النشر · dsh-sidebar-tint — 1.6.0
+# خطة النشر · dsh-sidebar-status — 1.7.0
 
-> الحالة: **المستودع رُفع، ونشر npm في انتظار جلسة المالك، وPR القائمة ينتظر شرط عمر المستودع (24 ساعة).**
+> الحالة (2026-12-01): **الاسم الجديد مطبَّق محلّيًّا في بروفايل `desktop`**، والحزمة تُبنى وتُحزَّم، ولم يُنشر شيء بعد. يبقى **إعادة تشغيل واحدة** لإثبات الإقلاع، ثم إعادة تسمية المستودع والنشر.
 
-## أين نحن الآن (2026-11-30)
+## أين نحن الآن
 
 | البند | الحالة | الدليل |
 |---|---|---|
-| المستودع `SMSMy/dsh-sidebar-tint` | **منشور** | `gh repo view` ⇒ `visibility: PUBLIC` · الفرع الافتراضي `main` · أول التزام `989fd92` · المواضيع `dsh-plugin` · `deepseek-harness` · `dsh-plugin-ui` |
-| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **14 ملفًا** · **133.8 kB مضغوط** · **271.5 kB مفكوك** (بالبايت العشري) · هاش كل ملف داخل الحزمة = هاشه على القرص |
-| البناء حتميّ | **نعم** | `npm run build` مرّتين متتاليتين ⇒ نفس SHA256 لـ`lib/index.mjs` (`10593A43…`) |
-| تعمل في التطبيق | **نعم — على 0.2.2-rc.5** | بعد الترقية ماتت الورقة صامتة (البصمة تغيّرت)، وبعد إصلاح المحدِّدات ظهرت حيًّا: قرص المجلد ووزنه 700 وشارته، وصفّ «أنت هنا» الأزرق، وشريط الجلسات المخمَد، وخطّ التعشيش. المالك أقرّ العودة البصرية بنفسه. |
-| حالات الجلسة (1.6.0) | **تعمل** | حافة واحدة: زرقاء 2px + شفرة كل 6s · برتقالية 3px تتنفّس كل 2s · خضراء 3px ثابتة. ولا حركة مع `prefers-reduced-motion`. |
-| حزمة الاختبار الذاتي | **19/19** | سكربت `count.js` و`status.js` الحقيقيان على DOM مطابق لبنية 0.2.2-rc.5: الأصناف، الشارة، الحالة المجموعة، انتقال يعمل⇒خمول، الدليل، غياب الموجة القديمة. |
-| اسم npm | **متاح** | `npm view dsh-sidebar-tint version` ⇒ 404 |
-| جلسة npm | **غير مسجَّلة** | `npm whoami` ⇒ 401 ⇒ يلزم `npm login` من المالك |
-| PR إلى `awesome-dsh-plugin` | **لم يُفتح** | شرط `MIN_AGE_DAYS = 1` في `scripts/check-submission.mjs` لا يتحقّق قبل 2026-12-01 |
+| `package.json` | **1.7.0** باسم `dsh-sidebar-status` | البناء: `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
+| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **17 ملفًا** · **211.5 kB مضغوط** · **390.7 kB مفكوك** · shasum `a78d9be5…` |
+| التركيب الحي | **مُرحَّل، بانتظار إعادة تشغيل واحدة** | المحمّل: `sidebar-status (dsh-sidebar-status)` نشط · خوادم MCP الخمسة نشطة · فرق `cordis.patch.yml` سطران فقط (‏id) |
+| الوظائف | **مقيسة حيًّا** | أربع سمات، شدّة 0/40/100، إخفاء الفارغ، نقرة الشارة، الانتظار والقديم، المثبّتة، تصدير/استيراد (تفاصيل `.dsh/STATE.md`) |
+| مستودع GitHub | **باسم قديم** `SMSMy/dsh-sidebar-tint` | يلزم Rename إلى `dsh-sidebar-status` (تحويلات GitHub تحفظ الروابط) |
+| اسم npm الجديد | **غير منشور** | `npm view dsh-sidebar-status version` ⇒ 404 (يُتحقَّق قبل `publish`) |
+| اسم npm القديم | منشور حتى 1.6.0 | يُوسم deprecated لاحقًا |
+| Trusted Publisher | **يلزم تحديثه** | من `SMSMy/dsh-sidebar-tint` إلى `SMSMy/dsh-sidebar-status` بعد إعادة التسمية |
 
-## الخطوة ١ — npm
+## الخطوة ٠ — الإقلاع (إثبات الترحيل)
+
+أعِد تشغيل التطبيق مرة واحدة، ثم:
+
+```js
+// في الواجهة
+window.__DST_UI__.version           // "1.7.0"
+location.reload()                   // بعدها القيم الثلاث تحمل 1.7.0
+```
+
+وفي المحمّل يجب أن يظهر `sidebar-status` فقط، ولا أثر لـ`sidebar-tint`. وإن فشل الإقلاع: لقطة `undo` اليدوية `20261201-040805-bfdb` ونسخة `~/.dsh/profiles/desktop/cordis.patch.yml.bak-2026-12-01T01-08-17-061Z` تعيدان الحالة.
+
+> ⚠ درس 2026-12-01: إعدادات DSH في الواجهة قد تعيد كتابة `cordis.patch.yml` كاملًا من حالتها المُدارة. لا تفتح إعدادات الحساب/الواجهة أثناء الترحيل، وخُذ لقطة قبل أي لمس للبروفايل.
+
+## الخطوة ١ — إعادة تسمية المستودع
 
 ```powershell
-npm login --auth-type=web      # المالك: يفتح المتصفح ويكتب التوكن في ~/.npmrc
+gh repo rename dsh-sidebar-status --repo SMSMy/dsh-sidebar-tint
+# ثم تحقّق من التحويل
+git remote set-url origin https://github.com/SMSMy/dsh-sidebar-status.git
+```
+
+`package.json` يحمل بالفعل `repository/homepage/bugs` بالاسم الجديد.
+
+## الخطوة ٢ — npm
+
+```powershell
+npm login --auth-type=web
 cd C:\Code-backup\dsh-sidebar-tint
 npm publish --access public
+npm deprecate dsh-sidebar-tint@1.6.0 "Renamed to dsh-sidebar-status. Install that instead."
 ```
 
-- `scripts.prepack` يبني `lib/` تلقائيًّا ⇒ لا حاجة لبناء يدوي قبله.
-- بعد أول نشر يدوي: **فعّل النشر الموثوق** على npmjs (Package → Settings → Trusted Publisher): الناشر `GitHub Actions` · المستودع `SMSMy/dsh-sidebar-tint` · الملف `publish.yml`. بعده تُنشَر الإصدارات القادمة من GitHub Release بلا توكن (‏`.github/workflows/publish.yml` جاهز لهذا، ويشمل بوابة `git diff --exit-code lib/`).
+- `prepack` يبني `lib/` تلقائيًّا.
+- بعد أول نشر: فعّل Trusted Publisher للحزمة الجديدة (‏GitHub Actions · `SMSMy/dsh-sidebar-status` · `publish.yml`). وسحب تفويض الحزمة القديمة إن لم تعد تُنشر.
 
-## الخطوة ٢ — التحقق من المنشور
+## الخطوة ٣ — التحقق من المنشور
 
 ```powershell
-npm view dsh-sidebar-tint version dist.tarball
-npm pack dsh-sidebar-tint@1.6.0 --pack-destination $env:TEMP
-tar -tzf "$env:TEMP\dsh-sidebar-tint-1.6.0.tgz"   # 14 ملفًا، بلا src/ ولا scripts/
+npm view dsh-sidebar-status version dist.tarball
+npm pack dsh-sidebar-status@1.7.0 --pack-destination $env:TEMP
+tar -tzf "$env:TEMP\dsh-sidebar-status-1.7.0.tgz"   # 17 ملفًا، بلا src/
 ```
 
-ثم تركيب حقيقي في ملف تجريبي: `dsh plugin --profile <profile> add dsh-sidebar-tint` والتأكد من ظهور الورقة في `<head>`.
+ثم تركيب حقيقي في بروفايل تجريبي:
 
-## الخطوة ٣ — `awesome-dsh-plugin`
+```powershell
+dsh plugin --profile <profile> add dsh-sidebar-status
+```
 
-ملف واحد فقط: `data/plugins/SMSMy__dsh-sidebar-tint.yml`
+والتأكد من: `window.__DST_UI__.version === "1.7.0"` · وسم `style` واحد يحوي `dsh-sidebar-status` · شارة عدد · شريط مثبّتة يظهر بعد تثبيت مجلد.
+
+## الخطوة ٤ — `awesome-dsh-plugin`
+
+ملف واحد: `data/plugins/SMSMy__dsh-sidebar-status.yml`
 
 ```yaml
-url: https://github.com/SMSMy/dsh-sidebar-tint
-name: SMSMy/dsh-sidebar-tint
+url: https://github.com/SMSMy/dsh-sidebar-status
+name: SMSMy/dsh-sidebar-status
 category: ui
 description:
-  en: 'Distinguishes workspace rows from session rows in the DSH sidebar: a tinted pill for folders with a circular session-count badge, one left edge per session state, and a hairline guide that ties sessions to their folder.'
-  zh: '在 DSH 侧栏中区分工作区行与会话行：工作区为浅色胶囊并带圆形会话数徽标，每个会话状态用同一条左侧色边表示，另有一条细线把会话连到所属文件夹。'
-icon: https://raw.githubusercontent.com/SMSMy/dsh-sidebar-tint/main/assets/icon-180.png
+  en: 'Sidebar status for DeepSeek Harness: tinted workspace rows, one left edge per session state, a badge with waiting count and task-progress ring, four themes with an intensity slider, hide-empty folders and quick pinning.'
+  zh: 'DeepSeek Harness 侧栏状态：工作区着色胶囊、每个会话一条左侧状态边、显示等待数与进度环的徽标、四套主题与强度滑杆、隐藏空文件夹与快速置顶。'
+icon: https://raw.githubusercontent.com/SMSMy/dsh-sidebar-status/main/assets/icon-180.png
 ```
-
-شروط البوابة ومطابقتها:
 
 | الشرط | حالتنا |
 |---|---|
-| ملف واحد فقط في `data/plugins/` | ✔ ملف واحد |
-| `package.json` يعلن `dsh.bundle` | ✔ `dsh.bundle.patch: ./cordis.patch.yml` |
-| عمر المستودع ≥ يوم | ✖ يُنشأ 2026-11-30 ⇒ يتحقّق 2026-12-01 |
+| ملف واحد في `data/plugins/` | ✔ |
+| `dsh.bundle.patch` معلن | ✔ `./cordis.patch.yml` |
+| عمر المستودع ≥ يوم | ✔ (المستودع قائم منذ 2026-11-30) |
 | `category: ui` | ✔ |
-| الوصف بلا مبالغات وينتهي بنقطة | ✔ |
-| موضوع `dsh-plugin` على المستودع | ✔ |
-| `screenshots.json` (مُوصى به) | ✔ صورتان: `assets/state-board-en.png` · `assets/state-board-ar.png` |
-| `@deepseek-ai/*` في `peerDependencies` (مُوصى به) | ✔ `@deepseek-ai/cordis` اختياري |
+| موضوع `dsh-plugin` | ✔ |
+| `screenshots.json` | يحدَّث إلى `assets/status-sidebar-ar.png` + `assets/status-panel-ar.png` |
+| `peerDependencies` | ✔ `@deepseek-ai/cordis` اختياري |
 
-في متن PR يُذكر صراحةً أن شرط العمر هو الوحيد المنتظر (‏CI يعيد نفسه تلقائيًّا)، ولا تُلمس الـREADMEs المولَّدة.
+## بنية 1.7.0 (ما يُشحن)
 
-## بنية 1.6.0 (ما يُشحن)
-
-- المدخل يقرأ `lib/sheet.css` و`lib/count.js` و`lib/status.js` من القرص عند **كل** طلب HTML، ويدفعها بحارس **splice-then-push** بثلاث علامات (`dsh-sidebar-tint` · `dsh-st-count` · `dsh-st-status`) ⇒ التعديل يظهر بإعادة تحميل الصفحة بلا بناء ولا إعادة تشغيل.
-- المحدِّدات **بلا بصمة**: `[class*="_projectRow"]` … ومثلها `groupSection` / `sessionOverflowButton` في السكربتات. سببه مقيس: البصمة تغيّرت من `hIlkoa_`/`_9lTDKa_` (0.2.0-rc.2) إلى `wnFoaW_`/`GAkraW_` (0.2.2-rc.5) فأصابت الورقة صفر عناصر وماتت صامتة.
-- الشارة تُلحق بصفّ المجلد نفسه (صفّ أفقي) لا بحاوية النصّ (عمود).
-- حالة الجلسة **حافة يسرى واحدة** بـ`inset box-shadow` وبلا أي وسم DOM: زرقاء 2px + شفرة `::before` كل 6s · برتقالية 3px تتنفّس `dsh-st-breathe 2s` · خضراء 3px ثابتة.
-- حالة المجلد مجموعة من الجلسات **الظاهرة** (`data-dsh-agg`)؛ والمجلد المطويّ يبقى محايدًا لأن التطبيق لا يُصدر صفوف أبنائه.
-- دليل التعشيش خطّ 1px عند `left: 9px` عبر `::after`.
+- **17 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + أربع صور + `scripts/migrate-install.mjs`.
+- المدخل يقرأ `lib/sheet.css` و`lib/count.js` و`lib/status.js` من القرص عند **كل** طلب HTML بحارس splice-then-push (ثلاث علامات: `dsh-sidebar-status` · `dsh-st-count` · `dsh-st-status`).
+- المحدِّدات بلا بصمة (الجزء الثابت من اسم CSS Modules) + `SessionTree` fiber لحساب المجلد المطوي.
+- الحالة والشارة أصناف/سمات؛ العناصر المحقونة: الشارة، زرّا التثبيت، شريط المثبّتة، صفّ الأدوات، واللوحة.
 - بلا شبكة، بلا صلاحيات، بلا اعتماديات.
 
 ## ما لا ننشره
 
-- `src/` و`scripts/` لا يدخلان الحزمة (قائمة `files` صريحة — متحقَّق: صفر مدخل في الـtgz).
-- `.dsh/` (ملف الحالة والسرد الداخلي) مستثنى في `.gitignore` ولا يُرفع.
+- `src/` (مصدر التحرير) لا يدخل الحزمة؛ البناء يضمّنه احتياطيًّا في `lib/index.mjs`.
+- `.dsh/` (الحالة والسرد) و`assets/radius-*.png` و`preview.png` خارج الحزمة.
 - لا أسرار ولا مفاتيح ولا `.npmrc` في المستودع.
-- صور القرار القديمة (`radius-comparison.png` · `radius-final.png` · `preview.png`) خارج الحزمة؛ `preview.png` حُذف لأنه كان يصف التصميم السابق.
-

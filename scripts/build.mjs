@@ -17,8 +17,11 @@ const count = read('count.js')
 const status = read('status.js')
 let template = read('index.mjs')
 
+if (!sheet.includes('dsh-sidebar-status')) {
+  throw new Error('build: src/sheet.css لا يحمل العلامة dsh-sidebar-status')
+}
 if (!sheet.includes('dsh-sidebar-tint')) {
-  throw new Error('build: src/sheet.css لا يحمل العلامة dsh-sidebar-tint')
+  throw new Error('build: src/sheet.css فقد سطر التوافق dsh-sidebar-tint (يلزم لـfiber قديم محمّل قبل إعادة التشغيل)')
 }
 if (!count.includes('dsh-st-count')) {
   throw new Error('build: src/count.js لا يحمل العلامة dsh-st-count')

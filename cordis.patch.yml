@@ -1,6 +1,10 @@
-# dsh-sidebar-tint bundle patch: one host row over the Web or Desktop profile.
+# dsh-sidebar-status bundle patch: one host row over the Web or Desktop profile.
 # The row name resolves from the profile's own node_modules, where
-# `dsh plugin --profile <profile> add dsh-sidebar-tint` installed this package.
+# `dsh plugin --profile <profile> add dsh-sidebar-status` installed this package.
+#
+# ⚠ الترقية من dsh-sidebar-tint: يجب أن تكون الحزمة مسجّلة في البروفايل بالاسم
+# الجديد وإلا فشل حلّ الصفّ عند الإقلاع. راجع scripts/migrate-install.mjs
+# و قسم «الترقية من dsh-sidebar-tint» في README.ar.md.
 - insert:
-    - id: sidebar-tint
-      name: dsh-sidebar-tint
+    - id: sidebar-status
+      name: dsh-sidebar-status
