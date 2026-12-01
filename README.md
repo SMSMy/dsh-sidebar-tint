@@ -59,7 +59,7 @@ Reads the app's `[data-state]` first, then React fiber (`running` / `completed` 
 
 ![State legend](assets/states.png)
 
-**Orange is not a project type.** A folder's icon and badge turn amber when one of its sessions is **waiting for you**, blue when one is running, and stay **neutral slate** otherwise — an idle folder and a running folder are not the same colour. The row background never changes.\n\n**The blue ring around the count badge** is not selection or activity: it is **task progress** (`goal`) — `roundsStarted/maxGoalRounds`, or 100% when `phase=complete`; the tooltip spells it out ("task progress 100%"). No goal, no ring. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
+**Orange is not a project type.** A folder's icon and badge turn amber when one of its sessions is **waiting for you**, blue when one is running, and stay **neutral slate** otherwise — an idle folder and a running folder are not the same colour. The row background never changes.\n\n**The blue ring around the count badge** is not selection or activity: it is **task progress** (`goal`) — `roundsStarted/maxGoalRounds`, or 100% when `phase=complete`; the tooltip spells it out ("task progress 100%"). A completed goal (100%) clears the ring; the tooltip still reports it. No goal, no ring. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
 ## Performance
 
 One debounced (150ms) `MutationObserver` per layer, filtered to ignore our own mutations; a light poll (1.5s counts / 1.2s states) that pauses while the document is hidden; `byId` read once per tick; writes happen only on actual change. No layout shift: session rows stay 32px, edges/guides are inset shadows and pseudo-elements.

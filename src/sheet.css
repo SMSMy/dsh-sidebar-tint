@@ -347,6 +347,7 @@
   pointer-events: none;
   opacity: .9;
 }
+.dsh-st-count[data-progress="1"][data-complete="1"]::before { display: none; }
 :root { --dsh-st-ring: color-mix(in srgb, var(--dsh-st-accent) 62%, transparent); }
 :root[data-dsh-st-theme="light"] { --dsh-st-ring: color-mix(in srgb, var(--dsh-st-accent) 70%, transparent); }
 
