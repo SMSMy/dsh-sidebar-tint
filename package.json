@@ -93,10 +93,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SMSMy/dsh-sidebar-status.git"
+    "url": "git+https://github.com/SMSMy/dsh-sidebar-tint.git"
   },
-  "homepage": "https://github.com/SMSMy/dsh-sidebar-status#readme",
+  "homepage": "https://github.com/SMSMy/dsh-sidebar-tint#readme",
   "bugs": {
-    "url": "https://github.com/SMSMy/dsh-sidebar-status/issues"
+    "url": "https://github.com/SMSMy/dsh-sidebar-tint/issues"
   }
 }

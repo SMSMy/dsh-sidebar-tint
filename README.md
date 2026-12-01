@@ -1,6 +1,6 @@
 # dsh-sidebar-status
 
-**Version 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm: `dsh-sidebar-status`.
+**Version 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm: `dsh-sidebar-status`.
 Formerly `dsh-sidebar-tint` (≤ 1.6.0) — see [Upgrading](#upgrading-from-dsh-sidebar-tint).
 
 A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as tinted pills, sessions sit quieter underneath, every session carries **one left edge** for its state, and the top of the sidebar gains a pin strip plus a labelled toolbar. Four ready-made themes, a 0–100% tint slider, a separate 0–200% motion-glow slider, an **Arabic/English/Chinese UI**, and JSON settings export/import — all CSS/JS, no dependencies, no network.
