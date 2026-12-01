@@ -1,12 +1,14 @@
 # dsh-sidebar-status
 
-**版本 1.7.0** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm：`dsh-sidebar-status`。
+**版本 1.8.0** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm：`dsh-sidebar-status`。
 原名 `dsh-sidebar-tint`（≤ 1.6.0），见[升级说明](#从-dsh-sidebar-tint-升级)。
 
-为 **DeepSeek Harness** 的侧栏提供一个轻量控制面板：工作区行显示为带底色的胶囊，会话行更安静，每个会话用**同一条左侧边缘**表达状态；顶部新增「置顶」条和一行小工具（隐藏空文件夹 · 设置）。内置四套主题、0–100% 着色强度滑杆，以及 JSON 设置的导出/导入。纯 CSS/JS，无依赖、无网络、无权限。
+为 **DeepSeek Harness** 的侧栏提供一个轻量控制面板：工作区行显示为带底色的胶囊，会话行更安静，每个会话用**同一条左侧边缘**表达状态；顶部新增「置顶」条和一行带文字标签的工具。内置四套主题、0–100% 着色强度滑杆、独立的 0–200% 动画光效滑杆、**阿拉伯语/英语/中文界面**，以及 JSON 设置的导出/导入。纯 CSS/JS，无依赖、无网络、无权限。
 
-![侧栏](assets/status-sidebar-ar.png)
-![设置面板](assets/status-panel-ar.png)
+![dsh-sidebar-status](assets/hero.png)
+
+![四套主题](assets/themes.png)
+![三种语言](assets/languages.png)
 
 **语言：** [English](README.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -32,13 +34,13 @@ dsh plugin --profile desktop add dsh-sidebar-status
 | 会话状态 | 原生圆点 | **同一条左侧边缘**：蓝色 2px + 6s 光带（运行中）· 琥珀 3px 呼吸 2s（等待）· 绿色静止（已完成）· 暗绿（>24h 未读） |
 | 嵌套引导线 | — | 会话行 `::after` 在 `left: 9px` 画 1px 细线 |
 | 侧栏顶部 | — | 细工具行（隐藏空文件夹开关 + 设置）与吸顶**置顶**条 |
-| 自定义 | CSS 变量 | **4 套主题 + 强度滑杆 + JSON 导出/导入** |
+| 自定义 | CSS 变量 | **4 套主题 + 着色滑杆 + 动画光效滑杆 + 语言 + JSON 导出/导入** |
 
 ## 主题与强度
 
-`classic`（默认半透明白玻璃）· `darker`（更暗更静）· `light`（深色侧栏上的浅色胶囊 + 深色标题）· `muted`（低饱和石板灰）。滑杆通过 `--dsh-st-i` 同时缩放背景/边缘透明度**和边缘宽度**（`rgba(... / calc(a * var(--dsh-st-i)))`、`calc(2px * var(--dsh-st-i))`）。0% 时不留任何着色与边缘；字体样式保留（它不属于「着色」）。设置保存在 `localStorage` 的 `dsh-sidebar-status.settings.v1`。
+`classic`（默认半透明白玻璃）· `darker`（近黑描边胶囊）· `light`（深色侧栏上的浅色胶囊 + 深色标题）· `muted`（低饱和石板灰）。**着色滑杆**通过 `--dsh-st-i` 同时缩放背景/边缘透明度**和边缘宽度**。**动画光效滑杆**（0–200%，`--dsh-st-wave`）独立控制运行中的光带和等待呼吸光晕，不影响静态边缘；默认 100% 是安静效果，200% 为双倍亮度，因此当前效果不是上限。0% 着色时不留边缘；字体样式保留。设置保存在 `localStorage` 的 `dsh-sidebar-status.settings.v1`。
 
-## 徽章：总数、等待数、进度
+## 语言\n\n`auto` 跟随 DSH 根据语言偏好写入的 `html[lang]`（回退到浏览器语言，再回退到渲染后的界面文字）。可在面板中固定阿拉伯语、English 或 简体中文；DSH 切换语言后无需刷新即可跟随。面板方向随语言切换。**浅色**主题下，文件夹聚合徽章使用各主题的 `--dsh-st-agg-*` 颜色，白色胶囊上的文字保持可读（`rgb(29,78,216)` 于 `rgba(37,99,235,.14)` 上）。\n\n## 徽章：总数、等待数、进度
 
 - **总数**取自 `group.sessionCount`（应用自己的数字，已排除归档）。
 - **等待数**（徽章内的小琥珀数字）来自该工作区**全部**会话：`list.byId` + `workspaces[].sessionIds`，依据 `userQuestions.active` 或 `data-state="warning"`；因此**折叠文件夹也会被正确统计**（1.6.0 的限制已解决）。

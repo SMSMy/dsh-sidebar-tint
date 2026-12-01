@@ -32,6 +32,10 @@
    فلا نحتاج إلى نسخة لكل سمة من كل قيمة مشتقة. */
 :root {
   --dsh-st-i: 1;
+  /* شدّة توهّج الأمواج المتحركة وحدها (0..2) — منفصلة عن --dsh-st-i:
+     الافتراضي 1 يعادل السلوك الهادئ المقصود، والحدّ الأقصى 200% يترك مجالًا
+     لرفع السطوع بلا تحويل كل التلوين إلى صخب. */
+  --dsh-st-wave: 1;
 
   /* مجلد */
   --dsh-st-folder-rgb: 255 255 255;
@@ -78,6 +82,17 @@
   --dsh-st-count-fg: rgba(255, 255, 255, .78);
   --dsh-st-count-size: 11px;
   --dsh-st-count-box: 22px;
+  /* ألوان شارة المجلد حسب حالته المجموعة — متغيّرات لكل سمة كي تبقى مقروءة
+     على قرص فاتح (كانت في 1.7.0 لونًا ثابتًا فيصير النصّ الفاتح على أبيض
+     غير مقروء). */
+  --dsh-st-agg-live-bg: rgba(111, 183, 255, .16);
+  --dsh-st-agg-live-fg: #9ecbff;
+  --dsh-st-agg-wait-bg: rgba(255, 180, 84, .18);
+  --dsh-st-agg-wait-fg: #ffc06e;
+  --dsh-st-agg-wait-icon: #ffb454;
+  /* خطّ علوي داخلي يعطي القرص عمقًا زجاجيًّا بدل لون مسطح. */
+  --dsh-st-folder-highlight: inset 0 1px 0 rgba(255, 255, 255, .05);
+  --dsh-st-folder-drop: 0 1px 2px rgba(0, 0, 0, .22);
 
   /* التثبيت السريع + أدوات */
   --dsh-st-pin: #ffd166;
@@ -108,48 +123,56 @@
 
 /* ── سمة «داكن جدًا»: أخفت وأهدأ — للمحطّات الليلية ───────────────── */
 :root[data-dsh-st-theme="darker"] {
-  --dsh-st-folder-top-a: .045;
-  --dsh-st-folder-bottom-a: .022;
-  --dsh-st-folder-top-hover-a: .08;
-  --dsh-st-folder-bottom-hover-a: .05;
-  --dsh-st-folder-ring-a: .05;
-  --dsh-st-folder-fg: #f8fafc;
+  --dsh-st-folder-top-a: .03;
+  --dsh-st-folder-bottom-a: .012;
+  --dsh-st-folder-top-hover-a: .06;
+  --dsh-st-folder-bottom-hover-a: .03;
+  --dsh-st-folder-ring-a: .11;
+  --dsh-st-folder-fg: #f1f5f9;
   --dsh-st-folder-icon: #7ab8ff;
-  --dsh-st-session-fg: rgba(226, 232, 240, .62);
-  --dsh-st-session-fg-hover: rgba(241, 245, 249, .9);
-  --dsh-st-active-a: .14;
+  --dsh-st-session-fg: rgba(203, 213, 225, .6);
+  --dsh-st-session-fg-hover: rgba(241, 245, 249, .88);
+  --dsh-st-active-a: .12;
   --dsh-st-live-edge-a: .8;
   --dsh-st-wait-edge-a: .88;
   --dsh-st-done-edge-a: .82;
-  --dsh-st-guide-a: .04;
-  --dsh-st-count-bg-a: .06;
+  --dsh-st-guide-a: .035;
+  --dsh-st-count-bg-a: .05;
+  --dsh-st-count-fg: rgba(241, 245, 249, .72);
 }
 
 /* ── سمة «فاتح»: قرص فاتح بعنوان داكن فوق شريط داكن ────────────────── */
 :root[data-dsh-st-theme="light"] {
   --dsh-st-folder-rgb: 248 250 252;
-  --dsh-st-folder-top-a: .92;
-  --dsh-st-folder-bottom-a: .82;
+  --dsh-st-folder-top-a: .96;
+  --dsh-st-folder-bottom-a: .88;
   --dsh-st-folder-top-hover-a: 1;
-  --dsh-st-folder-bottom-hover-a: .92;
+  --dsh-st-folder-bottom-hover-a: .95;
   --dsh-st-folder-ring-rgb: 15 23 42;
-  --dsh-st-folder-ring-a: .22;
-  --dsh-st-folder-fg: #0f172a;
-  --dsh-st-folder-icon: #2563eb;
-  --dsh-st-session-fg: rgba(241, 245, 249, .8);
-  --dsh-st-session-fg-hover: #ffffff;
-  --dsh-st-accent: #60a5fa;
-  --dsh-st-active-rgb: 96 165 250;
-  --dsh-st-active-a: .24;
+  --dsh-st-folder-ring-a: .16;
+  --dsh-st-folder-fg: #0b1220;
+  --dsh-st-folder-icon: #1d4ed8;
+  --dsh-st-folder-highlight: inset 0 1px 0 rgba(255, 255, 255, .7);
+  --dsh-st-folder-drop: 0 1px 3px rgba(0, 0, 0, .35);
+  --dsh-st-session-fg: rgba(203, 213, 225, .8);
+  --dsh-st-session-fg-hover: #f8fafc;
+  --dsh-st-accent: #3b82f6;
+  --dsh-st-active-rgb: 59 130 246;
+  --dsh-st-active-a: .22;
   --dsh-st-live: #60a5fa;
   --dsh-st-wait: #f59e0b;
   --dsh-st-done: #22c55e;
   --dsh-st-done-stale: #6f9a7d;
-  --dsh-st-guide-rgb: 226 232 240;
-  --dsh-st-guide-a: .08;
+  --dsh-st-guide-rgb: 148 163 184;
+  --dsh-st-guide-a: .16;
   --dsh-st-count-rgb: 15 23 42;
-  --dsh-st-count-bg-a: .12;
-  --dsh-st-count-fg: #0f172a;
+  --dsh-st-count-bg-a: .10;
+  --dsh-st-count-fg: #111827;
+  --dsh-st-agg-live-bg: rgba(37, 99, 235, .14);
+  --dsh-st-agg-live-fg: #1d4ed8;
+  --dsh-st-agg-wait-bg: rgba(180, 83, 9, .14);
+  --dsh-st-agg-wait-fg: #92400e;
+  --dsh-st-agg-wait-icon: #b45309;
   --dsh-st-pin: #b45309;
   --dsh-st-pin-bg: rgba(180, 83, 9, .16);
 }
@@ -176,6 +199,11 @@
   --dsh-st-live-edge-a: .72;
   --dsh-st-wait-edge-a: .8;
   --dsh-st-done-edge-a: .75;
+  --dsh-st-agg-live-bg: rgba(147, 167, 189, .20);
+  --dsh-st-agg-live-fg: #c3d2e2;
+  --dsh-st-agg-wait-bg: rgba(216, 176, 122, .20);
+  --dsh-st-agg-wait-fg: #e6c392;
+  --dsh-st-agg-wait-icon: #d8b07a;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -185,7 +213,7 @@
 /* ── المساحة (المجلد): قرصٌ متدرّج، عنوان ثقيل، أيقونة ملوّنة ── */
 [class*="_projectRow"] {
   background: linear-gradient(180deg, var(--dsh-st-folder-top) 0%, var(--dsh-st-folder-bottom) 100%);
-  box-shadow: inset 0 0 0 1px var(--dsh-st-folder-ring);
+  box-shadow: var(--dsh-st-folder-drop), var(--dsh-st-folder-highlight), inset 0 0 0 1px var(--dsh-st-folder-ring);
   margin-top: 8px;
 }
 /* تحويم يُعلن أن الصف قابل للنقر/الطي — بطبقة صورة فوق التدرّج الأصلي
@@ -311,28 +339,29 @@
 .dsh-st-count[data-progress="1"]::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -1px;
   border-radius: 999px;
   background: conic-gradient(var(--dsh-st-ring) calc(var(--dsh-st-p, 0) * 1%), transparent 0);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.2px), #000 calc(100% - .8px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.2px), #000 calc(100% - .8px));
   pointer-events: none;
+  opacity: .9;
 }
-:root { --dsh-st-ring: rgba(255, 255, 255, .55); }
-:root[data-dsh-st-theme="light"] { --dsh-st-ring: rgba(15, 23, 42, .55); }
+:root { --dsh-st-ring: color-mix(in srgb, var(--dsh-st-accent) 62%, transparent); }
+:root[data-dsh-st-theme="light"] { --dsh-st-ring: color-mix(in srgb, var(--dsh-st-accent) 70%, transparent); }
 
 /* ── الشارة تحمل أعلى حالةٍ في المجلد ──
    يكتب src/status.js `data-dsh-agg="wait"|"live"` على صفّ المجلد من كل جلسات
    المجلد (بما فيها المطويّ، عبر byId) — لا من الصفوف الظاهرة فقط. */
 [class*="_projectRow"][data-dsh-agg="wait"] .dsh-st-count {
-  background: rgba(255, 180, 84, .18);
-  color: #ffc06e;
+  background: var(--dsh-st-agg-wait-bg);
+  color: var(--dsh-st-agg-wait-fg);
 }
 [class*="_projectRow"][data-dsh-agg="live"] .dsh-st-count {
-  background: rgba(111, 183, 255, .16);
-  color: #9ecbff;
+  background: var(--dsh-st-agg-live-bg);
+  color: var(--dsh-st-agg-live-fg);
 }
-[class*="_projectRow"][data-dsh-agg="wait"] [class*="_folder"] { color: var(--dsh-st-wait); }
+[class*="_projectRow"][data-dsh-agg="wait"] [class*="_folder"] { color: var(--dsh-st-agg-wait-icon); }
 
 /* ══════════════════════════════════════════════════════════════════
    حالة الجلسة: حافةٌ يسرى واحدة، لونها وحده يحمل الدلالة
@@ -364,7 +393,7 @@
   width: 55%;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(111 183 255 / calc(.26 * var(--dsh-st-i))) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(111 183 255 / calc(.26 * var(--dsh-st-i) * var(--dsh-st-wave))) 50%, transparent 100%);
   transform: translateX(-120%) skewX(-12deg);
   animation: dsh-st-sheen 6s linear infinite;
 }
@@ -386,7 +415,7 @@
 @keyframes dsh-st-breathe {
   0%, 100% {
     box-shadow: inset var(--dsh-st-wait-w) 0 0 rgba(255 180 84 / calc(.98 * var(--dsh-st-i))),
-                inset 12px 0 16px -14px rgba(255 180 84 / calc(.55 * var(--dsh-st-i)));
+                inset 12px 0 16px -14px rgba(255 180 84 / calc(.55 * var(--dsh-st-i) * var(--dsh-st-wave)));
   }
   50% {
     box-shadow: inset var(--dsh-st-wait-w) 0 0 rgba(255 180 84 / calc(.28 * var(--dsh-st-i))),
@@ -397,7 +426,7 @@
   [class*="_sessionRow"].dsh-st-wait {
     animation: none;
     box-shadow: inset var(--dsh-st-wait-w) 0 0 var(--dsh-st-wait-edge),
-                inset 12px 0 16px -14px rgba(255 180 84 / calc(.45 * var(--dsh-st-i)));
+                inset 12px 0 16px -14px rgba(255 180 84 / calc(.45 * var(--dsh-st-i) * var(--dsh-st-wave)));
   }
 }
 
@@ -414,8 +443,9 @@
 .dsh-st-toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 22px;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 26px;
   padding: 0 4px;
   margin-block-start: 1px;
   box-sizing: border-box;
@@ -423,35 +453,29 @@
   -webkit-user-select: none;
   user-select: none;
 }
-.dsh-st-toolbar-label {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dsh-st-panel-muted);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: .3px;
-  text-align: left;
-  white-space: nowrap;
-  opacity: .78;
-}
-.dsh-st-toolbar-actions { display: flex; gap: 2px; flex: 0 0 auto; }
+.dsh-st-toolbar-actions { display: flex; gap: 4px; flex: 0 0 auto; }
 .dsh-st-tool {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
+  gap: 5px;
+  width: auto;
   height: 22px;
-  padding: 0;
+  padding: 0 7px;
   margin: 0;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--dsh-st-tool-fg);
-  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease;
 }
+.dsh-st-tool-label { letter-spacing: .1px; }
 .dsh-st-tool:hover { background: var(--dsh-st-tool-bg-hover); color: #fff; }
 .dsh-st-tool[aria-pressed="true"] { background: var(--dsh-st-tool-bg); color: #fff; }
 .dsh-st-tool svg { display: block; }
@@ -464,7 +488,7 @@
   position: fixed;
   z-index: 9999;
   box-sizing: border-box;
-  width: 252px;
+  width: 268px;
   padding: 12px;
   border: 1px solid var(--dsh-st-panel-border);
   border-radius: 12px;
@@ -474,8 +498,6 @@
   font-family: inherit;
   font-size: 12px;
   line-height: 1.5;
-  direction: rtl;
-  text-align: right;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -509,12 +531,25 @@
   font-weight: 600;
   letter-spacing: .3px;
 }
-.dsh-st-themes {
+.dsh-st-label[data-divider="1"] {
+  margin-block-start: 13px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--dsh-st-panel-border);
+}
+.dsh-st-note {
+  margin-block: 0 3px;
+  color: var(--dsh-st-panel-muted);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+.dsh-st-themes,
+.dsh-st-langs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
 }
-.dsh-st-theme {
+.dsh-st-theme,
+.dsh-st-lang {
   padding: 6px 2px;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -525,8 +560,10 @@
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
-.dsh-st-theme:hover { background: var(--dsh-st-panel-control-hover); }
-.dsh-st-theme[aria-pressed="true"] {
+.dsh-st-theme:hover,
+.dsh-st-lang:hover { background: var(--dsh-st-panel-control-hover); }
+.dsh-st-theme[aria-pressed="true"],
+.dsh-st-lang[aria-pressed="true"] {
   border-color: var(--dsh-st-accent);
   background: color-mix(in srgb, var(--dsh-st-accent) 22%, transparent);
   color: #fff;

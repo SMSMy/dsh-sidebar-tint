@@ -1,12 +1,14 @@
 # dsh-sidebar-status
 
-**Version 1.7.0** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm: `dsh-sidebar-status`.
+**Version 1.8.0** · [GitHub](https://github.com/SMSMy/dsh-sidebar-status) · npm: `dsh-sidebar-status`.
 Formerly `dsh-sidebar-tint` (≤ 1.6.0) — see [Upgrading](#upgrading-from-dsh-sidebar-tint).
 
-A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as tinted pills, sessions sit quieter underneath, every session carries **one left edge** for its state, and the top of the sidebar gains a pin strip plus a small toolbar (hide empty folders · settings). Four ready-made themes, a 0–100% intensity slider, and JSON settings export/import — all CSS/JS, no dependencies, no network.
+A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as tinted pills, sessions sit quieter underneath, every session carries **one left edge** for its state, and the top of the sidebar gains a pin strip plus a labelled toolbar. Four ready-made themes, a 0–100% tint slider, a separate 0–200% motion-glow slider, an **Arabic/English/Chinese UI**, and JSON settings export/import — all CSS/JS, no dependencies, no network.
 
-![Sidebar](assets/status-sidebar-ar.png)
-![Settings panel](assets/status-panel-ar.png)
+![dsh-sidebar-status](assets/hero.png)
+
+![Four themes](assets/themes.png)
+![Three languages](assets/languages.png)
 
 **Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md)
 
@@ -34,13 +36,13 @@ Restart the app (or reload the page in the web UI). The sheet and both scripts a
 | Session state | native dot | **one left edge**: blue 2px + light sheen 6s (running) · amber 3px breathing 2s (waiting) · green static (done) · dim green (>24h unread) |
 | Nesting guide | — | 1px line at `left: 9px` via `::after` |
 | Sidebar top | — | slim toolbar (hide-empty toggle + settings) and a sticky **pinned** strip |
-| Customisation | CSS variables | **4 themes + intensity slider + JSON export/import** |
+| Customisation | CSS variables | **4 themes + tint slider + motion-glow slider + language + JSON export/import** |
 
 ## Themes and intensity
 
-`classic` (default translucent white glass) · `darker` (quieter, near-black) · `light` (light chip with dark title on the dark sidebar) · `muted` (desaturated slate). The intensity slider scales background/edge alphas **and** edge widths through `--dsh-st-i` (`rgba(... / calc(a * var(--dsh-st-i)))`, `calc(2px * var(--dsh-st-i))`). At 0% no tint or edges remain; typography stays (it is not "tinting"). Settings live in `localStorage` under `dsh-sidebar-status.settings.v1`.
+`classic` (default translucent white glass) · `darker` (near-black outlined chips) · `light` (light chip with dark title on the dark sidebar) · `muted` (desaturated slate). The **tint slider** scales background/edge alphas **and** edge widths through `--dsh-st-i`. The **motion-glow slider** (0–200%) is separate (`--dsh-st-wave`): it controls only the running sheen and the waiting breathe glow — static edges are untouched. Default 100% is the calm look, 200% doubles the glow, so the current look is not the ceiling. At 0% tint no edges remain; typography stays. Settings live in `localStorage` under `dsh-sidebar-status.settings.v1`.
 
-## Badge: total, waiting, progress
+## Language\n\n`auto` follows the `html[lang]` DSH sets from its locale preference (falling back to the browser language, then the rendered UI text). You can pin Arabic, English or 简体中文 from the panel; a DSH locale change is followed without a reload. Panel direction switches with the language. In the **light** theme, aggregate badges use per-theme `--dsh-st-agg-*` colours so the text stays readable on the white chip (`rgb(29,78,216)` on `rgba(37,99,235,.14)`).\n\n## Badge: total, waiting, progress
 
 - **Total** from `group.sessionCount` (the app's own number, archived excluded).
 - **Waiting** (small amber number inside the badge) from **all** sessions of the workspace via `list.byId` + `workspaces[].sessionIds`, using `userQuestions.active` or `data-state="warning"` — so **collapsed folders** are counted too (a 1.6.0 limitation).

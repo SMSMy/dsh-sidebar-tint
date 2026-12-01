@@ -1,7 +1,7 @@
 {
   "name": "dsh-sidebar-status",
-  "version": "1.7.0",
-  "description": "لوحة تحكّم مصغّرة في الشريط الجانبي لـ DeepSeek Harness: تمييز المجلد عن المحادثة، وحالة كل جلسة على حافة يسرى واحدة (زرقاء تعمل · برتقالية تنتظر · خضراء انتهى)، وشارة عدّ تعرض المنتظِرين وحلقة تقدّم المهمة، وأربع سمات جاهزة مع شريط «قوة تلوين»، وإخفاء المجلدات الفارغة، وتثبيت سريع للمجلدات والجلسات في شريط علوي، وتصدير/استيراد الإعدادات — كل ذلك CSS/JS بلا اعتماديات ولا شبكة. Sidebar status for DeepSeek Harness: distinct workspace rows, one left edge per session state, per-folder badge with waiting count and task-progress ring, four ready-made themes plus an intensity slider, hide-empty-folders, quick pinning, and settings export/import — dependency-free, no network.",
+  "version": "1.8.0",
+  "description": "لوحة تحكّم مصغّرة في الشريط الجانبي لـ DeepSeek Harness بواجهة عربية/إنجليزية/صينية: تمييز المجلد عن المحادثة، حافة يسرى واحدة لكل حالة جلسة، شارة تعرض المنتظِرين وحلقة تقدّم، أربع سمات مع قوّتي تلوين وحركة، إخفاء المجلدات الفارغة، وتثبيت سريع — CSS/JS بلا اعتماديات ولا شبكة. Sidebar status for DeepSeek Harness with an Arabic/English/Chinese UI: workspace rows, one left edge per session state, a badge with waiting count and progress ring, four themes with tint and motion sliders, hide-empty folders and quick pins — dependency-free, no network.",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.ts",
@@ -23,7 +23,7 @@
   "dshhub": {
     "schemaVersion": 1,
     "displayName": "Sidebar Status · حالة الشريط الجانبي",
-    "summary": "يجمع التمييز البصري وحالة الجلسات وأدوات التحكّم: قرص المجلد ووزنه وأيقونته، حافة يسرى واحدة لكل حالة (زرقاء تعمل مع شفرة ضوء، برتقالية تتنفّس عند الانتظار، خضراء ثابتة عند الانتهاء)، شارة عدد تعرض المنتظِرين داخل الشارة وحلقة تقدّم المهمة إن وُجد goal، أربع سمات (كلاسيكي/داكن جدًا/فاتح/هادئ) مع شريط قوة 0–100%، إخفاء المجلدات الفارغة، وتثبيت سريع في شريط علوي، وتصدير/استيراد الإعدادات. الحساب من React fiber (list.byId + workspaces) فيشمَل المجلد المطويّ. بلا اعتماديات ولا شبكة ولا صلاحيات.",
+    "summary": "تمييز بصري + حالة جلسات + أدوات تحكّم: أربع سمات مع شريطي «قوة التلوين» و«توهّج الحركة» (حتى 200% مع هامش سطوع)، شارة عدد تعرض المنتظِرين وحلقة تقدّم، إخفاء المجلدات الفارغة، تثبيت سريع في شريط علوي، تصدير/استيراد، وواجهة عربية/إنجليزية/صينية تتبع لغة DSH تلقائيًّا. الحساب من React fiber (list.byId + workspaces) فيشمَل المجلد المطويّ. بلا اعتماديات ولا شبكة ولا صلاحيات.",
     "categories": [
       "Web UI",
       "المظهر"
@@ -55,10 +55,12 @@
     "PUBLISHING.md",
     "LICENSE",
     "scripts/migrate-install.mjs",
-    "assets/state-board-en.png",
-    "assets/state-board-ar.png",
-    "assets/status-sidebar-ar.png",
-    "assets/status-panel-ar.png"
+    "assets/hero.png",
+    "assets/themes.png",
+    "assets/languages.png",
+    "assets/panel-ar.png",
+    "assets/panel-en.png",
+    "assets/panel-zh.png"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

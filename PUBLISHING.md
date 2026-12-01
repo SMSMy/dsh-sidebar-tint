@@ -1,15 +1,15 @@
-# خطة النشر · dsh-sidebar-status — 1.7.0
+# خطة النشر · dsh-sidebar-status — 1.8.0
 
-> الحالة (2026-12-01): **الاسم الجديد مطبَّق محلّيًّا في بروفايل `desktop`**، والحزمة تُبنى وتُحزَّم، ولم يُنشر شيء بعد. يبقى **إعادة تشغيل واحدة** لإثبات الإقلاع، ثم إعادة تسمية المستودع والنشر.
+> الحالة (2026-12-01): **الاسم الجديد مطبَّق محلّيًّا في بروفايل `desktop`**، والحزمة تُبنى وتُحزَّم (1.8.0)، ولم يُنشر شيء بعد. يبقى **إعادة تشغيل واحدة** لإثبات الإقلاع، ثم إعادة تسمية المستودع والنشر.
 
 ## أين نحن الآن
 
 | البند | الحالة | الدليل |
 |---|---|---|
-| `package.json` | **1.7.0** باسم `dsh-sidebar-status` | البناء: `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
-| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **17 ملفًا** · **211.5 kB مضغوط** · **390.7 kB مفكوك** · shasum `a78d9be5…` |
+| `package.json` | **1.8.0** باسم `dsh-sidebar-status` | البناء: `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
+| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **19 ملفًا** · **367.6 kB مضغوط** · **589.8 kB مفكوك** · shasum `d2c95f08…` |
 | التركيب الحي | **مُرحَّل، بانتظار إعادة تشغيل واحدة** | المحمّل: `sidebar-status (dsh-sidebar-status)` نشط · خوادم MCP الخمسة نشطة · فرق `cordis.patch.yml` سطران فقط (‏id) |
-| الوظائف | **مقيسة حيًّا** | أربع سمات، شدّة 0/40/100، إخفاء الفارغ، نقرة الشارة، الانتظار والقديم، المثبّتة، تصدير/استيراد (تفاصيل `.dsh/STATE.md`) |
+| الوظائف | **مقيسة حيًّا** | أربع سمات، شدّة 0/40/100، توهّج 50/100/200، عربي/English/中文 + تلقائي، إخفاء الفارغ، نقرة الشارة، الانتظار والقديم، المثبّتة، تصدير/استيراد (تفاصيل `.dsh/STATE.md`) |
 | مستودع GitHub | **باسم قديم** `SMSMy/dsh-sidebar-tint` | يلزم Rename إلى `dsh-sidebar-status` (تحويلات GitHub تحفظ الروابط) |
 | اسم npm الجديد | **غير منشور** | `npm view dsh-sidebar-status version` ⇒ 404 (يُتحقَّق قبل `publish`) |
 | اسم npm القديم | منشور حتى 1.6.0 | يُوسم deprecated لاحقًا |
@@ -21,8 +21,8 @@
 
 ```js
 // في الواجهة
-window.__DST_UI__.version           // "1.7.0"
-location.reload()                   // بعدها القيم الثلاث تحمل 1.7.0
+window.__DST_UI__.version           // "1.8.0"
+location.reload()                   // بعدها القيم الثلاث تحمل 1.8.0
 ```
 
 وفي المحمّل يجب أن يظهر `sidebar-status` فقط، ولا أثر لـ`sidebar-tint`. وإن فشل الإقلاع: لقطة `undo` اليدوية `20261201-040805-bfdb` ونسخة `~/.dsh/profiles/desktop/cordis.patch.yml.bak-2026-12-01T01-08-17-061Z` تعيدان الحالة.
@@ -55,8 +55,8 @@ npm deprecate dsh-sidebar-tint@1.6.0 "Renamed to dsh-sidebar-status. Install tha
 
 ```powershell
 npm view dsh-sidebar-status version dist.tarball
-npm pack dsh-sidebar-status@1.7.0 --pack-destination $env:TEMP
-tar -tzf "$env:TEMP\dsh-sidebar-status-1.7.0.tgz"   # 17 ملفًا، بلا src/
+npm pack dsh-sidebar-status@1.8.0 --pack-destination $env:TEMP
+tar -tzf "$env:TEMP\dsh-sidebar-status-1.8.0.tgz"   # 19 ملفًا، بلا src/
 ```
 
 ثم تركيب حقيقي في بروفايل تجريبي:
@@ -65,7 +65,7 @@ tar -tzf "$env:TEMP\dsh-sidebar-status-1.7.0.tgz"   # 17 ملفًا، بلا src
 dsh plugin --profile <profile> add dsh-sidebar-status
 ```
 
-والتأكد من: `window.__DST_UI__.version === "1.7.0"` · وسم `style` واحد يحوي `dsh-sidebar-status` · شارة عدد · شريط مثبّتة يظهر بعد تثبيت مجلد.
+والتأكد من: `window.__DST_UI__.version === "1.8.0"` · وسم `style` واحد يحوي `dsh-sidebar-status` · شارة عدد · شريط مثبّتة يظهر بعد تثبيت مجلد · تبديل اللغة من اللوحة يعمل.
 
 ## الخطوة ٤ — `awesome-dsh-plugin`
 
@@ -88,19 +88,19 @@ icon: https://raw.githubusercontent.com/SMSMy/dsh-sidebar-status/main/assets/ico
 | عمر المستودع ≥ يوم | ✔ (المستودع قائم منذ 2026-11-30) |
 | `category: ui` | ✔ |
 | موضوع `dsh-plugin` | ✔ |
-| `screenshots.json` | يحدَّث إلى `assets/status-sidebar-ar.png` + `assets/status-panel-ar.png` |
+| `screenshots.json` | `assets/hero.png` · `assets/themes.png` · `assets/languages.png` |
 | `peerDependencies` | ✔ `@deepseek-ai/cordis` اختياري |
 
-## بنية 1.7.0 (ما يُشحن)
+## بنية 1.8.0 (ما يُشحن)
 
-- **17 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + أربع صور + `scripts/migrate-install.mjs`.
+- **19 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + ستّ صور (`hero` · `themes` · `languages` · `panel-ar/en/zh`) + `scripts/migrate-install.mjs`.
 - المدخل يقرأ `lib/sheet.css` و`lib/count.js` و`lib/status.js` من القرص عند **كل** طلب HTML بحارس splice-then-push (ثلاث علامات: `dsh-sidebar-status` · `dsh-st-count` · `dsh-st-status`).
-- المحدِّدات بلا بصمة (الجزء الثابت من اسم CSS Modules) + `SessionTree` fiber لحساب المجلد المطوي.
+- المحدِّدات بلا بصمة (الجزء الثابت من اسم CSS Modules) + `SessionTree` fiber لحساب المجلد المطوي.\n- واجهة ثلاثية اللغة (عربي/إنجليزي/صيني) تتبع `html[lang]`، وشريطان مستقلان: قوة التلوين 0–100% وتوهّج الحركة 0–200%.
 - الحالة والشارة أصناف/سمات؛ العناصر المحقونة: الشارة، زرّا التثبيت، شريط المثبّتة، صفّ الأدوات، واللوحة.
 - بلا شبكة، بلا صلاحيات، بلا اعتماديات.
 
 ## ما لا ننشره
 
-- `src/` (مصدر التحرير) لا يدخل الحزمة؛ البناء يضمّنه احتياطيًّا في `lib/index.mjs`.
+- `src/` (مصدر التحرير) لا يدخل الحزمة؛ البناء يضمّنه احتياطيًّا في `lib/index.mjs`.\n- أداة تركيب الصور `.tmp-compose.ps1` محلية ولا تُشحن.
 - `.dsh/` (الحالة والسرد) و`assets/radius-*.png` و`preview.png` خارج الحزمة.
 - لا أسرار ولا مفاتيح ولا `.npmrc` في المستودع.
