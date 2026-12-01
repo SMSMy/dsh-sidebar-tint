@@ -1,4 +1,5 @@
 # dsh-sidebar-status
+**Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md)
 
 **Version 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm: `dsh-sidebar-status`.
 Formerly `dsh-sidebar-tint` (≤ 1.6.0) — see [Upgrading](#upgrading-from-dsh-sidebar-tint).
@@ -10,7 +11,6 @@ A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as
 ![Four themes](assets/themes.png)
 ![Three languages](assets/languages.png)
 
-**Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md)
 
 ---
 
