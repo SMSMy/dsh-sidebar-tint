@@ -1,18 +1,25 @@
 # خطة النشر · dsh-sidebar-tint — 1.8.1
 
-> الحالة (2026-12-01): **الاسم أُعيد إلى `dsh-sidebar-tint`** بعد التأكد أن `dsh-sidebar-status` **مملوك لصاحب آخر** على npm (`sunzphy18`، حزمة رصيد محفظة، منذ 2026-10-25). الحزمة مبنية ومحزَّمة محليًّا (19 ملفًا) ولم تُنشر بعد. لا تُعِد الاسم إلى `dsh-sidebar-status` — النشر تحته سيفشل (403) والتثبيت تحته يجلب إضافة غير إضافتنا.
+> الحالة (2026-12-01): **نُشر `dsh-sidebar-tint@1.8.1` بنجاح عبر GitHub Actions/OIDC** (Trusted Publisher، بلا توكن). الاسم أُعيد إلى `dsh-sidebar-tint` بعد التأكد أن `dsh-sidebar-status` **مملوك لصاحب آخر** على npm (`sunzphy18`). لا تُعِد الاسم إلى `dsh-sidebar-status` — النشر تحته سيفشل (403) والتثبيت تحته يجلب إضافة غير إضافتنا.
 
 ## أين نحن الآن
 
 | البند | الحالة | الدليل |
 |---|---|---|
 | `package.json` | **1.8.1** باسم `dsh-sidebar-tint` | `npm run build` ⇒ `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
-| الحزمة | **مبنية ومحزَّمة** | `npm pack` ⇒ **19 ملفًا** · **422.8 kB مضغوط** · **639.9 kB مفكوك** · shasum `a77e2224…` |
-| اسم npm | **مملوك لنا** — `dsh-sidebar-tint@1.6.0` منشور | `npm view dsh-sidebar-tint maintainers` ⇒ `smsmy` |
+| الحزمة | **منشورة 1.8.1** | 19 ملفًا · **422.8 kB مضغوط** · **639.9 kB مفكوك** · shasum المنشور `389aae03…` (المحلي `a77e2224…` — فرق ترميز gzip فقط، والملفات الـ19 متطابقة بايتًا) |
+| اسم npm | **`dsh-sidebar-tint@1.8.1` = `latest`** | `npm view dsh-sidebar-tint version` ⇒ `1.8.1` · `_npmUser` = `GitHub Actions <npm-oidc-no-reply@github.com>` |
 | الاسم المرفوض | `dsh-sidebar-status` مملوك لـ`sunzphy18` | `npm view dsh-sidebar-status maintainers` ⇒ `sunzphy18 <sunzphy18@gmail.com>` |
 | مستودع GitHub | `SMSMy/dsh-sidebar-tint` — **يبقى كما هو** | لا Rename: مدخل القائمة والـPR مبنيّان على هذا الاسم |
 | التركيب الحي | **مُرحَّل إلى `dsh-sidebar-tint`** | بروفايل `desktop`: التبعية وbundles وjunction بالاسم الصحيح |
-| Trusted Publisher | مهيّأ للحزمة منذ 1.6.0 (يُتحقَّق قبل النشر) | `.github/workflows/publish.yml` · `npm publish --access public --provenance` |
+| Trusted Publisher | **مضبوط** (GitHub Actions · `SMSMy/dsh-sidebar-tint` · `publish.yml` · Allow publish) | `.github/workflows/publish.yml` · نشر OIDC بلا توكن |
+
+### تم النشر (2026-12-01)
+
+- تشغيل النشر: `https://github.com/SMSMy/dsh-sidebar-tint/actions/runs/46717515079` — خطوة `Publish with provenance` نجحت، و`npm notice + dsh-sidebar-tint@1.8.1`.
+- تشغيل التحقق الأخضر: `https://github.com/SMSMy/dsh-sidebar-tint/actions/runs/46718341356` — `Is this version already on npm?` ⇒ skip، و`Verify the published version` ⇒ pass.
+- `dist.attestations.provenance` موجودة (SLSA provenance) · `dist.integrity` `sha512-oZw57z…` · الصفحة: `https://www.npmjs.com/package/dsh-sidebar-tint/v/1.8.1`.
+- تحقق المحتوى: فكّ الحزمة المنشورة ومقارنة SHA256 لـ**19/19 ملفًا** مع المستودع ⇒ **صفر اختلاف**.
 
 ## الخطوة ٠ — تحقّق الاسمين (لا تتجاوزه)
 
