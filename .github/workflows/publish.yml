@@ -57,8 +57,15 @@ jobs:
         run: npm publish --access public --provenance
 
       - name: Verify the published version
-        if: steps.check.outputs.published == 'false'
         run: |
           PKG=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
-          npm view "$PKG@$VERSION" version dist.tarball
+          for i in $(seq 1 20); do
+            if npm view "$PKG@$VERSION" version dist.tarball; then
+              exit 0
+            fi
+            echo "not visible yet ($i/20); retrying in 15s..."
+            sleep 15
+          done
+          echo "published version did not become visible in time" >&2
+          exit 1
