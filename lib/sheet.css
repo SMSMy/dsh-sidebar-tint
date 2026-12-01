@@ -46,7 +46,7 @@
   --dsh-st-folder-ring-rgb: 255 255 255;
   --dsh-st-folder-ring-a: .07;
   --dsh-st-folder-fg: #ffffff;
-  --dsh-st-folder-icon: #6fb7ff;
+  --dsh-st-folder-icon: #9aa4b2;
 
   /* محادثة */
   --dsh-st-session-fg: rgba(249, 250, 251, .68);
@@ -129,7 +129,7 @@
   --dsh-st-folder-bottom-hover-a: .03;
   --dsh-st-folder-ring-a: .11;
   --dsh-st-folder-fg: #f1f5f9;
-  --dsh-st-folder-icon: #7ab8ff;
+  --dsh-st-folder-icon: #8a94a3;
   --dsh-st-session-fg: rgba(203, 213, 225, .6);
   --dsh-st-session-fg-hover: rgba(241, 245, 249, .88);
   --dsh-st-active-a: .12;
@@ -151,7 +151,7 @@
   --dsh-st-folder-ring-rgb: 15 23 42;
   --dsh-st-folder-ring-a: .16;
   --dsh-st-folder-fg: #0b1220;
-  --dsh-st-folder-icon: #1d4ed8;
+  --dsh-st-folder-icon: #6b7280;
   --dsh-st-folder-highlight: inset 0 1px 0 rgba(255, 255, 255, .7);
   --dsh-st-folder-drop: 0 1px 3px rgba(0, 0, 0, .35);
   --dsh-st-session-fg: rgba(203, 213, 225, .8);
@@ -186,7 +186,7 @@
   --dsh-st-folder-bottom-hover-a: .08;
   --dsh-st-folder-ring-a: .07;
   --dsh-st-folder-fg: #e2e8f0;
-  --dsh-st-folder-icon: #94a3b8;
+  --dsh-st-folder-icon: #8a94a3;
   --dsh-st-session-fg: rgba(203, 213, 225, .58);
   --dsh-st-session-fg-hover: rgba(226, 232, 240, .88);
   --dsh-st-accent: #93a7bd;
@@ -362,6 +362,7 @@
   color: var(--dsh-st-agg-live-fg);
 }
 [class*="_projectRow"][data-dsh-agg="wait"] [class*="_folder"] { color: var(--dsh-st-agg-wait-icon); }
+[class*="_projectRow"][data-dsh-agg="live"] [class*="_folder"] { color: var(--dsh-st-live); }
 
 /* ══════════════════════════════════════════════════════════════════
    حالة الجلسة: حافةٌ يسرى واحدة، لونها وحده يحمل الدلالة
