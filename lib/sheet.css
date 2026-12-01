@@ -513,6 +513,13 @@
   font-weight: 700;
   letter-spacing: .1px;
 }
+.dsh-st-ver {
+  margin-inline-start: 6px;
+  color: var(--dsh-st-panel-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
 .dsh-st-panel-close {
   width: 20px;
   height: 20px;
