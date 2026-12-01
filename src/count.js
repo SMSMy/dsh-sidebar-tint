@@ -92,6 +92,8 @@
       pin: 'تثبيت سريع', unpin: 'إلغاء التثبيت',
       pinned: 'مثبّتة',
       badgeToggle: 'طيّ/فتح جلسات المجلد',
+      aggWaitTip: 'ينتظر تفاعلك: {n} من {m} جلسة',
+      aggLiveTip: 'يعمل الآن: {n} من {m} جلسة',
       workspace: 'مساحة عمل', session: 'جلسة',
       chipUnpin: 'إلغاء تثبيت',
       resetDone: 'أُعيد الضبط إلى الافتراضي',
@@ -123,6 +125,8 @@
       pin: 'Quick pin', unpin: 'Unpin',
       pinned: 'Pinned',
       badgeToggle: 'Collapse/expand folder sessions',
+      aggWaitTip: 'Waiting for you: {n} of {m} sessions',
+      aggLiveTip: 'Running: {n} of {m} sessions',
       workspace: 'Workspace', session: 'Session',
       chipUnpin: 'Unpin',
       resetDone: 'Reset to defaults',
@@ -154,6 +158,8 @@
       pin: '快速置顶', unpin: '取消置顶',
       pinned: '置顶',
       badgeToggle: '折叠/展开文件夹会话',
+      aggWaitTip: '等待你处理：{n}/{m} 个会话',
+      aggLiveTip: '正在运行：{n}/{m} 个会话',
       workspace: '工作区', session: '会话',
       chipUnpin: '取消置顶',
       resetDone: '已恢复默认',
@@ -1181,8 +1187,23 @@
         }
         if (value) {
           if (row.getAttribute('data-dsh-agg') !== value) row.setAttribute('data-dsh-agg', value)
-        } else if (row.hasAttribute('data-dsh-agg')) {
-          row.removeAttribute('data-dsh-agg')
+          /* تلميح يشرح أن اللون حالة لا نوع مشروع: أمبر = جلسته تنتظرك، أزرق = تعمل. */
+          const group = rowGroup(row)
+          const total = group && typeof group.sessionCount === 'number' ? group.sessionCount : (info ? info.total : 0)
+          const n = value === 'wait' ? info.wait : info.live
+          const tip = t(value === 'wait' ? 'aggWaitTip' : 'aggLiveTip')
+            .replace('{n}', String(n))
+            .replace('{m}', String(total))
+          if (row.getAttribute('data-dsh-tip') !== '1' || row.title !== tip) {
+            row.title = tip
+            row.setAttribute('data-dsh-tip', '1')
+          }
+        } else {
+          if (row.hasAttribute('data-dsh-agg')) row.removeAttribute('data-dsh-agg')
+          if (row.getAttribute('data-dsh-tip') === '1') {
+            row.removeAttribute('title')
+            row.removeAttribute('data-dsh-tip')
+          }
         }
       }
     } catch (err) {

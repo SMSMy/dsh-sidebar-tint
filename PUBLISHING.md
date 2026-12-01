@@ -7,7 +7,7 @@
 | البند | الحالة | الدليل |
 |---|---|---|
 | `package.json` | **1.8.0** باسم `dsh-sidebar-status` | البناء: `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
-| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **19 ملفًا** · **367.6 kB مضغوط** · **589.8 kB مفكوك** · shasum `d2c95f08…` |
+| الحزمة تُبنى وتُحزَّم | **نعم** | `npm pack` ⇒ **20 ملفًا** · **396.1 kB مضغوط** · **625.7 kB مفكوك** · shasum `e3d89d6b…` |
 | التركيب الحي | **مُرحَّل، بانتظار إعادة تشغيل واحدة** | المحمّل: `sidebar-status (dsh-sidebar-status)` نشط · خوادم MCP الخمسة نشطة · فرق `cordis.patch.yml` سطران فقط (‏id) |
 | الوظائف | **مقيسة حيًّا** | أربع سمات، شدّة 0/40/100، توهّج 50/100/200، عربي/English/中文 + تلقائي، إخفاء الفارغ، نقرة الشارة، الانتظار والقديم، المثبّتة، تصدير/استيراد (تفاصيل `.dsh/STATE.md`) |
 | مستودع GitHub | **باسم قديم** `SMSMy/dsh-sidebar-tint` | يلزم Rename إلى `dsh-sidebar-status` (تحويلات GitHub تحفظ الروابط) |
@@ -56,7 +56,7 @@ npm deprecate dsh-sidebar-tint@1.6.0 "Renamed to dsh-sidebar-status. Install tha
 ```powershell
 npm view dsh-sidebar-status version dist.tarball
 npm pack dsh-sidebar-status@1.8.0 --pack-destination $env:TEMP
-tar -tzf "$env:TEMP\dsh-sidebar-status-1.8.0.tgz"   # 19 ملفًا، بلا src/
+tar -tzf "$env:TEMP\dsh-sidebar-status-1.8.0.tgz"   # 20 ملفًا، بلا src/
 ```
 
 ثم تركيب حقيقي في بروفايل تجريبي:
@@ -93,7 +93,7 @@ icon: https://raw.githubusercontent.com/SMSMy/dsh-sidebar-status/main/assets/ico
 
 ## بنية 1.8.0 (ما يُشحن)
 
-- **19 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + ستّ صور (`hero` · `themes` · `languages` · `panel-ar/en/zh`) + `scripts/migrate-install.mjs`.
+- **20 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + سبع صور (`hero` · `themes` · `languages` · `states` · `panel-ar/en/zh`) + `scripts/migrate-install.mjs`.
 - المدخل يقرأ `lib/sheet.css` و`lib/count.js` و`lib/status.js` من القرص عند **كل** طلب HTML بحارس splice-then-push (ثلاث علامات: `dsh-sidebar-status` · `dsh-st-count` · `dsh-st-status`).
 - المحدِّدات بلا بصمة (الجزء الثابت من اسم CSS Modules) + `SessionTree` fiber لحساب المجلد المطوي.\n- واجهة ثلاثية اللغة (عربي/إنجليزي/صيني) تتبع `html[lang]`، وشريطان مستقلان: قوة التلوين 0–100% وتوهّج الحركة 0–200%.
 - الحالة والشارة أصناف/سمات؛ العناصر المحقونة: الشارة، زرّا التثبيت، شريط المثبّتة، صفّ الأدوات، واللوحة.

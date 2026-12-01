@@ -55,6 +55,9 @@ dsh plugin --profile desktop add dsh-sidebar-status
 
 先读应用自己的 `[data-state]`，再退回 React fiber（`running` / `completed` / `pendingInteraction`），最后读 `byId`（`userQuestions.active`）。优先级：当前行（蓝色底 + 3px 边）→ 等待 → 运行 → 完成 → 闲置。「完成后未打开」镜像到 `sessionStorage`（键 `dsh-st-done-v1`）：刷新后保留、点击/选中即清除、不跨标签页。年龄取自 `updatedAt`，超过 24 小时显示暗绿（`dsh-st-done-stale`）。
 
+![状态图例](assets/states.png)
+
+**橙色不是项目类型。** 当文件夹中有会话**等待你处理**时，文件夹图标与徽章变为琥珀色；有会话正在运行时变为蓝色；否则保持中性。**整行背景不会变色。** 悬停文件夹行会显示同样的提示（"等待你处理：n/m 个会话"）。
 ## 性能
 
 两层各一个 150ms 防抖的 `MutationObserver`，并过滤自身变更；轻量轮询（计数 1.5s / 状态 1.2s）在页面隐藏时暂停；每轮只读一次 `byId`；仅在值真正变化时写入。会话行保持 32px：边缘与引导线都是内阴影和伪元素，不改变布局。

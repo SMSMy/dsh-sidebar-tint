@@ -57,6 +57,9 @@ A pin button appears on hover for folders and sessions. Pinned items get a stick
 
 Reads the app's `[data-state]` first, then React fiber (`running` / `completed` / `pendingInteraction`), then `byId` (`userQuestions.active`). Priority: selected (blue coat + 3px edge) → waiting → running → done → idle. "Done until opened" is mirrored in `sessionStorage` (key `dsh-st-done-v1`): survives reloads, clears on click/selection, never leaks to another tab. Age comes from `updatedAt`; older than 24h renders dim green (`dsh-st-done-stale`).
 
+![State legend](assets/states.png)
+
+**Orange is not a project type.** A folder's icon and badge turn amber when one of its sessions is **waiting for you**, blue when one is running, and stay neutral otherwise; the row background never changes. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
 ## Performance
 
 One debounced (150ms) `MutationObserver` per layer, filtered to ignore our own mutations; a light poll (1.5s counts / 1.2s states) that pauses while the document is hidden; `byId` read once per tick; writes happen only on actual change. No layout shift: session rows stay 32px, edges/guides are inset shadows and pseudo-elements.
