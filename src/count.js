@@ -38,7 +38,7 @@
   if (window.__DST_COUNT__) return
   window.__DST_COUNT__ = true
 
-  const VERSION = '1.8.1'
+  const VERSION = '1.8.2'
   const BADGE = 'dsh-st-count'
   const PIN_CLS = 'dsh-st-pin'
   const DELAY_MS = 150
@@ -604,7 +604,16 @@
         /* المجلد: الطرف الأيمن بعد الشارة — ثابت لا يتحرك مع التحويم. */
         if (row.lastElementChild !== btn) row.appendChild(btn)
       } else {
-        row.appendChild(btn)
+        /* DSH 0.3.0+ يرسم أزرار الجلسة الأصلية (القائمة · الأرشفة · التثبيت)
+           داخل شريط `rowActions` عند التحويم. دبّوسنا المطلق فوقه يتقاطع معها،
+           فينضمّ إلى الشريط نفسه بوصفه زرًّا مجاورًا (والاحتياط للنسخ الأقدم
+           التي بلا شريط: يبقى ملحقًا بالصف). */
+        const actions = row.querySelector(':scope > [class*="_rowActions"]')
+        if (actions) {
+          if (btn.parentElement !== actions || actions.lastElementChild !== btn) actions.appendChild(btn)
+        } else if (row.lastElementChild !== btn) {
+          row.appendChild(btn)
+        }
       }
     }
     const pinned = isPinned(kind, id)

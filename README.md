@@ -1,7 +1,7 @@
 # dsh-sidebar-tint
 **Languages:** [English](README.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md)
 
-**Version 1.8.1** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm: `dsh-sidebar-tint`.
+**Version 1.8.2** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm: `dsh-sidebar-tint`.
 Display name: **Sidebar Status**.
 
 A compact sidebar control panel for **DeepSeek Harness**: workspace rows read as tinted pills, sessions sit quieter underneath, every session carries **one left edge** for its state, and the top of the sidebar gains a pin strip plus a labelled toolbar. Four ready-made themes, a 0–100% tint slider, a separate 0–200% motion-glow slider, an **Arabic/English/Chinese UI**, and JSON settings export/import — all CSS/JS, no dependencies, no network.
@@ -43,7 +43,9 @@ Restart the app (or reload the page in the web UI). The sheet and both scripts a
 
 ## Language
 
-`auto` follows the `html[lang]` DSH sets from its locale preference (falling back to the browser language, then the rendered UI text). You can pin Arabic, English or 简体中文 from the panel; a DSH locale change is followed without a reload. Panel direction switches with the language. In the **light** theme, aggregate badges use per-theme `--dsh-st-agg-*` colours so the text stays readable on the white chip (`rgb(29,78,216)` on `rgba(37,99,235,.14)`).\n\n## Badge: total, waiting, progress
+`auto` follows the `html[lang]` DSH sets from its locale preference (falling back to the browser language, then the rendered UI text). You can pin Arabic, English or 简体中文 from the panel; a DSH locale change is followed without a reload. Panel direction switches with the language. In the **light** theme, aggregate badges use per-theme `--dsh-st-agg-*` colours so the text stays readable on the white chip (`rgb(29,78,216)` on `rgba(37,99,235,.14)`).
+
+## Badge: total, waiting, progress
 
 - **Total** from `group.sessionCount` (the app's own number, archived excluded).
 - **Waiting** (small amber number inside the badge) from **all** sessions of the workspace via `list.byId` + `workspaces[].sessionIds`, using `userQuestions.active` or `data-state="warning"` — so **collapsed folders** are counted too (a 1.6.0 limitation).
@@ -52,7 +54,7 @@ Restart the app (or reload the page in the web UI). The sheet and both scripts a
 
 ## Quick pin
 
-A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin. In folder rows the pin sits at the **far right edge, after the count badge, and is always visible** (it does not appear/disappear on hover); the app's own actions (⋯ / +) keep their reserved space, so the title never jumps to the middle on hover. Session pins appear on hover at the edge. This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree. In session rows the button shifts left automatically when another plugin already adds a star (`:has()`), and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
+A pin button appears on hover for folders and sessions. Pinned items get a sticky strip above the tree with a state dot and folder count. Clicking a folder chip opens it and flashes the row; clicking a session chip opens that session. Each chip has an × to unpin. In folder rows the pin sits at the **far right edge, after the count badge, and is always visible** (it does not appear/disappear on hover); the app's own actions (⋯ / +) keep their reserved space, so the title never jumps to the middle on hover. Session pins appear on hover. On **DSH 0.3.0+** the session pin joins the app's own hover action strip as a matching 24px button right after ⋯ / archive / native pin, so it never covers a native action and takes no room at rest; on older hosts without that strip it falls back to the row edge (kept clear of another plugin's star when present). This is **our own quick-access list** — it does not touch DSH's native pin (`rowState.pinnedSessionIds`) or reorder React's tree, and in *harmony* mode we skip our count badge if another plugin renders a count in the same row.
 
 ## Session state
 
@@ -65,7 +67,7 @@ Reads the app's `[data-state]` first, then React fiber (`running` / `completed` 
 **The blue ring around the count badge** is not selection or activity: it is **task progress** (`goal`) — `roundsStarted/maxGoalRounds`, or 100% when `phase=complete`; the tooltip spells it out ("task progress 100%"). A completed goal (100%) clears the ring; the tooltip still reports it. No goal, no ring. Hovering a folder row shows the same meaning as a tooltip ("Waiting for you: n of m sessions").
 ## Performance
 
-One debounced (150ms) `MutationObserver` per layer, filtered to ignore our own mutations; a light poll (1.5s counts / 1.2s states) that pauses while the document is hidden; `byId` read once per tick; writes happen only on actual change. No layout shift: session rows stay 32px, edges/guides are inset shadows and pseudo-elements.
+One debounced (150ms) `MutationObserver` per layer, filtered to ignore our own mutations; a light poll (1.5s counts / 1.2s states) that pauses while the document is hidden; `byId` read once per tick; writes happen only on actual change. Row height never changes (session rows stay 32px), nothing extra occupies a session row at rest — the pin joins the app's hover action strip — and edges/guides are inset shadows and pseudo-elements.
 
 ## Deliberately not done
 
@@ -79,7 +81,7 @@ Debug hooks: `window.__DST_UI__` (`version`, `settings()`, `setSettings()`, `exp
 
 ## Upgrading from 1.6.0
 
-1.8.1 ships under the same package name (`dsh-sidebar-tint`), so there is no rename step — just install/update:
+1.8.2 ships under the same package name (`dsh-sidebar-tint`), so there is no rename step — just install/update:
 
 ```bash
 dsh plugin --profile desktop add dsh-sidebar-tint

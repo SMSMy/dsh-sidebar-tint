@@ -1,20 +1,30 @@
-# خطة النشر · dsh-sidebar-tint — 1.8.1
+# خطة النشر · dsh-sidebar-tint — 1.8.2
 
-> الحالة (2026-12-01): **نُشر `dsh-sidebar-tint@1.8.1` بنجاح عبر GitHub Actions/OIDC** (Trusted Publisher، بلا توكن). الاسم أُعيد إلى `dsh-sidebar-tint` بعد التأكد أن `dsh-sidebar-status` **مملوك لصاحب آخر** على npm (`sunzphy18`). لا تُعِد الاسم إلى `dsh-sidebar-status` — النشر تحته سيفشل (403) والتثبيت تحته يجلب إضافة غير إضافتنا.
+> الحالة (2026-12-20): **خطة نشر `1.8.2` — أُعدّت قبل النشر.** الإصلاح المُختبَر حيًّا: دبّوس الجلسة صار عضوًا في شريط إجراءات DSH الأصلية (`rowActions`) على `0.3.0+` فلا يغطّي الأرشفة ولا التثبيت الأصلي. النشر عبر `publish.yml` (OIDC) بإذن المالك، والمنشور السابق `1.8.1` يبقى مرجع المقارنة.
+>
+> الاسم: `dsh-sidebar-tint` (نُشر به `1.8.1` عبر OIDC). لا تُعِد الاسم إلى `dsh-sidebar-status` — حزمة `sunzphy18` على npm ليست إضافتنا، والنشر تحتها سيفشل (403).
 
 ## أين نحن الآن
 
 | البند | الحالة | الدليل |
 |---|---|---|
-| `package.json` | **1.8.1** باسم `dsh-sidebar-tint` | `npm run build` ⇒ `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` |
-| الحزمة | **منشورة 1.8.1** | 19 ملفًا · **422.8 kB مضغوط** · **639.9 kB مفكوك** · shasum المنشور `389aae03…` (المحلي `a77e2224…` — فرق ترميز gzip فقط، والملفات الـ19 متطابقة بايتًا) |
-| اسم npm | **`dsh-sidebar-tint@1.8.1` = `latest`** | `npm view dsh-sidebar-tint version` ⇒ `1.8.1` · `_npmUser` = `GitHub Actions <npm-oidc-no-reply@github.com>` |
+| `package.json` | **1.8.2** باسم `dsh-sidebar-tint` | `npm run build` ⇒ `built lib/index.mjs + lib/sheet.css + lib/count.js + lib/status.js + lib/index.d.ts` · `lib/count.js` و`lib/status.js` يعلنان `VERSION = '1.8.2'` |
+| الحزمة | **1.8.2 — 19 ملفًا** | تُقاس الأحجام والبصمة بـ`npm pack --json` قبل الوسم، ثم تُقارن النسخة المنشورة بالوسم بايتًا ببايت |
+| المنشور على npm وقت إعداد الخطة | **`dsh-sidebar-tint@1.8.1` = `latest`** | `_npmUser` = `GitHub Actions <npm-oidc-no-reply@github.com>`؛ يُتحقق بعد النشر أن `latest = 1.8.2` مع provenance |
 | الاسم المرفوض | `dsh-sidebar-status` مملوك لـ`sunzphy18` | `npm view dsh-sidebar-status maintainers` ⇒ `sunzphy18 <sunzphy18@gmail.com>` |
 | مستودع GitHub | `SMSMy/dsh-sidebar-tint` — **يبقى كما هو** | لا Rename: مدخل القائمة والـPR مبنيّان على هذا الاسم |
 | التركيب الحي | **مُرحَّل إلى `dsh-sidebar-tint`** | بروفايل `desktop`: التبعية وbundles وjunction بالاسم الصحيح |
 | Trusted Publisher | **مضبوط** (GitHub Actions · `SMSMy/dsh-sidebar-tint` · `publish.yml` · Allow publish) | `.github/workflows/publish.yml` · نشر OIDC بلا توكن |
 
-### تم النشر (2026-12-01)
+### جاهز محليًّا (1.8.2 — 2026-12-20)
+
+- **الإصلاح:** `src/count.js` يضمّ دبّوس الجلسة إلى `[class*="_rowActions"]` (آخر عنصر بعد الإجراءات الأصلية)، و`src/sheet.css` يضبطه عضوًا 24×24 بهوامش `-4px` وفجوة الشريط الأصلية `12px` (بدل `position:absolute; right:26px`). مسار احتياطي للأجهزة/الإصدارات التي بلا شريط: الدبّوس كما كان.
+- **مقيس حيًّا على DSH `0.3.0-rc.4`** (Chromium مستقل بكوكي جلسة موقّع قصير الأجل، لم يُلمس تبويب المالك): `window.__DST_UI__.version = 1.8.2` · `__DST_STATUS__.version = 1.8.2` · في صفحة موسوم `style` واحد بطول 29,730 محرفًا وبها قاعدة `rowActions` الجديدة.
+- **الهندسة بعد الإصلاح** (صفّ جلسة `x 8..272`): أرشفة `185..209` · تثبيت أصلي `213..237` · **دبّوسنا `241..265`** (24×24) — صفر تقاطع، و`overlaps: []`. قبل الإصلاح كان دبّوسنا `225..243` يغطّي طرف الأرشفة وجزءًا من التثبيت الأصلي.
+- **الشجرة كاملة** (فتح 32 مجلدًا في صفحة الاختبار): 68 صفّ جلسة · 68 دبّوسًا · **67 داخل `rowActions`** · 1 احتياطي مباشر لصفّ فارغ (`blank`) بلا شريط إجراءات · صفر تقاطع · بعد إعادة التركيب (طيّ المجلد وفتحه) عاد الدبّوس داخل الشريط و`dsh-st-live` باقٍ.
+- **الوظيفة:** نقر دبّوس جلسة حيّة أضاف شريحة `session/live` إلى الشريط ولم يفتح الصفّ ولم يغيّر الرابط؛ نقر دبّوس مجلد أضاف شريحة `workspace`؛ زرّا × أزالا المثبّتتين وأخفيا الشريط (`data-empty=1`). أُعيد ضبط إعدادات الاختبار في ملف المتصفح المؤقت.
+
+### تم النشر (1.8.1 — 2026-12-01)
 
 - تشغيل النشر: `https://github.com/SMSMy/dsh-sidebar-tint/actions/runs/46717515079` — خطوة `Publish with provenance` نجحت، و`npm notice + dsh-sidebar-tint@1.8.1`.
 - تشغيل التحقق الأخضر: `https://github.com/SMSMy/dsh-sidebar-tint/actions/runs/46718341356` — `Is this version already on npm?` ⇒ skip، و`Verify the published version` ⇒ pass.
@@ -34,7 +44,7 @@ npm view dsh-sidebar-status maintainers            # sunzphy18 — ليس لنا
 cd C:\Code-backup\dsh-sidebar-tint
 npm run build
 npm pack                                            # prepack يبني lib/ تلقائيًّا
-tar -tzf dsh-sidebar-tint-1.8.1.tgz                 # 19 ملفًا، بلا src/ ولا scripts/
+tar -tzf dsh-sidebar-tint-1.8.2.tgz                 # 19 ملفًا، بلا src/ ولا scripts/
 ```
 
 ## الخطوة ٢ — النشر
@@ -50,8 +60,8 @@ npm publish --access public
 
 ```powershell
 npm view dsh-sidebar-tint version dist.tarball
-npm pack dsh-sidebar-tint@1.8.1 --pack-destination $env:TEMP
-tar -tzf "$env:TEMP\dsh-sidebar-tint-1.8.1.tgz"     # 19 ملفًا
+npm pack dsh-sidebar-tint@1.8.2 --pack-destination $env:TEMP
+tar -tzf "$env:TEMP\dsh-sidebar-tint-1.8.2.tgz"     # 19 ملفًا
 ```
 
 ثم تركيب حقيقي في بروفايل تجريبي:
@@ -60,11 +70,11 @@ tar -tzf "$env:TEMP\dsh-sidebar-tint-1.8.1.tgz"     # 19 ملفًا
 dsh plugin --profile <profile> add dsh-sidebar-tint
 ```
 
-والتأكد من: `window.__DST_UI__.version === "1.8.1"` · وسم `style` واحد يحوي `dsh-sidebar-tint` · شارة عدد · شريط مثبّتة يظهر بعد تثبيت مجلد · تبديل اللغة من اللوحة يعمل.
+والتأكد من: `window.__DST_UI__.version === "1.8.2"` و`window.__DST_STATUS__.version === "1.8.2"` · وسم `style` واحد يحوي `dsh-sidebar-tint` · شارة عدد · شريط مثبّتة يظهر بعد تثبيت مجلد · دبّوس الجلسة يظهر داخل شريط الإجراءات الأصلي عند التحويم بلا تقاطع (DSH 0.3.0+) · تبديل اللغة من اللوحة يعمل.
 
 ## الخطوة ٤ — `awesome-dsh-plugin`
 
-ملف واحد: `data/plugins/SMSMy__dsh-sidebar-tint.yml` (مفتوح في PR #20013).
+ملف واحد: `data/plugins/SMSMy__dsh-sidebar-tint.yml` — **دُمج في PR #20013 بتاريخ 2026-12-01** وفحوصه ناجحة.
 
 ```yaml
 url: https://github.com/SMSMy/dsh-sidebar-tint
@@ -86,14 +96,14 @@ icon: https://raw.githubusercontent.com/SMSMy/dsh-sidebar-tint/main/assets/icon-
 | `screenshots.json` | `assets/hero.png` · `assets/themes.png` · `assets/languages.png` |
 | `peerDependencies` | ✔ `@deepseek-ai/cordis` اختياري |
 
-## بنية 1.8.1 (ما يُشحن)
+## بنية 1.8.2 (ما يُشحن)
 
 - **19 ملفًا:** المدخل والورقة والسكربتان + `cordis.patch.yml` + الوثائق الثلاث + PUBLISHING + LICENSE + سبع صور (`hero` · `themes` · `languages` · `states` · `panel-ar/en/zh`).
 - المدخل يقرأ `lib/sheet.css` و`lib/count.js` و`lib/status.js` من القرص عند **كل** طلب HTML بحارس splice-then-push (ثلاث علامات: `dsh-sidebar-tint` · `dsh-st-count` · `dsh-st-status`).
 - المحدِّدات بلا بصمة (الجزء الثابت من اسم CSS Modules) + `SessionTree` fiber لحساب المجلد المطوي.
 - واجهة ثلاثية اللغة (عربي/إنجليزي/صيني) تتبع `html[lang]`، وشريطان مستقلان: قوة التلوين 0–100% وتوهّج الحركة 0–200%.
 - الإعدادات تحت `dsh-sidebar-tint.settings.v1`، مع قراءة احتياطية لمفتاح `dsh-sidebar-status.settings.v1` (ترحيل نسخ 1.7/1.8 التجريبية).
-- الحالة والشارة أصناف/سمات؛ العناصر المحقونة: الشارة، زرّا التثبيت، شريط المثبّتة، صفّ الأدوات، واللوحة.
+- الحالة والشارة أصناف/سمات؛ العناصر المحقونة: الشارة، زرّا التثبيت (دبّوس الجلسة داخل `rowActions` على 0.3.0+، واحتياط مباشر للأقدم)، شريط المثبّتة، صفّ الأدوات، واللوحة.
 - بلا شبكة، بلا صلاحيات، بلا اعتماديات.
 
 ## ما لا ننشره

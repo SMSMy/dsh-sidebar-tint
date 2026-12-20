@@ -801,6 +801,24 @@
   /* تأخير الظهور 160ms عند التحويم فقط، والاختفاء فوري: نقرة سريعة على طرف الصفّ تفتح المجلد ولا تصطدم بالدبّوس. */
   transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease, visibility 0s linear;
 }
+/* DSH 0.3.0+: الجلسة تعرض إجراءاتها الأصلية في شريط rowActions عند التحويم
+   (قائمة 24px · أرشفة 24px · تثبيت 24px بفجوة 12px وهوامش -4px).
+   الدبّوس هنا عضوٌ في الشريط نفسه بحجم الزرّ الأصلي بدل أن يطفو فوقهما
+   (كان right:26px يغطّي زرّ الأرشفة وجزءًا من زرّ التثبيت الأصلي).
+   ظهوره وإخفاؤه من ظهور الشريط نفسه؛ واللمس (hover:none) يراه دائمًا. */
+[class*="_sessionRow"] [class*="_rowActions"] > .dsh-st-pin {
+  position: static;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  border-radius: var(--dsw-radius-xs, 5px);
+  transform: none;
+  z-index: auto;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
 [class*="_sessionRow"]:hover .dsh-st-pin {
   opacity: 1;
   visibility: visible;
