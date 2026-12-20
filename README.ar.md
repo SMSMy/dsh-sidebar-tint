@@ -3,6 +3,11 @@
 **الإصدار 1.8.2** · [المستودع على GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · الحزمة على npm: `dsh-sidebar-tint`.
 اسم العرض: **حالة الشريط الجانبي**.
 
+[![Publish](https://github.com/SMSMy/dsh-sidebar-tint/actions/workflows/publish.yml/badge.svg)](https://github.com/SMSMy/dsh-sidebar-tint/actions/workflows/publish.yml)
+[![npm](https://img.shields.io/npm/v/dsh-sidebar-tint)](https://www.npmjs.com/package/dsh-sidebar-tint)
+[![downloads](https://img.shields.io/npm/dm/dsh-sidebar-tint?label=downloads)](https://www.npmjs.com/package/dsh-sidebar-tint)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 يحوّل هذا الامتداد الشريط الجانبي في **DeepSeek Harness** من جدار نصّ متجانس إلى **لوحة تحكّم مصغّرة**: المجلد قرصٌ ملوّن بعنوان ثقيل وشارة عدد، والمحادثة أهدأ تحته، ولكل جلسة **حافة يسرى واحدة** تحمل حالتها. وفوق الشجرة شريط «مثبّتة» للوصول السريع، وصفّ أدوات مسمّى فيه مفتاح «إخفاء الفارغة» وزرّ «الإعدادات». ولوحة الإعدادات: **أربع سمات**، **شريط قوّة تلوين 0–100%**، **شريط توهّج حركة مستقل حتى 200%** (الافتراضي هادئ ويترك مجالًا للرفع)، **واجهة عربية/إنجليزية/صينية**، وتصدير/استيراد للتفضيلات.
 
 ![dsh-sidebar-tint](assets/hero.png)

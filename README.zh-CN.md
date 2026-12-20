@@ -3,6 +3,11 @@
 **版本 1.8.2** · [GitHub](https://github.com/SMSMy/dsh-sidebar-tint) · npm：`dsh-sidebar-tint`。
 显示名称：**Sidebar Status（侧栏状态）**。
 
+[![Publish](https://github.com/SMSMy/dsh-sidebar-tint/actions/workflows/publish.yml/badge.svg)](https://github.com/SMSMy/dsh-sidebar-tint/actions/workflows/publish.yml)
+[![npm](https://img.shields.io/npm/v/dsh-sidebar-tint)](https://www.npmjs.com/package/dsh-sidebar-tint)
+[![downloads](https://img.shields.io/npm/dm/dsh-sidebar-tint?label=downloads)](https://www.npmjs.com/package/dsh-sidebar-tint)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 为 **DeepSeek Harness** 的侧栏提供一个轻量控制面板：工作区行显示为带底色的胶囊，会话行更安静，每个会话用**同一条左侧边缘**表达状态；顶部新增「置顶」条和一行带文字标签的工具。内置四套主题、0–100% 着色强度滑杆、独立的 0–200% 动画光效滑杆、**阿拉伯语/英语/中文界面**，以及 JSON 设置的导出/导入。纯 CSS/JS，无依赖、无网络、无权限。
 
 ![dsh-sidebar-tint](assets/hero.png)
